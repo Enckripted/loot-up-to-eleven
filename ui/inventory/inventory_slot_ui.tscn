@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bf3ylsajaxtts"]
+
+[ext_resource type="Script" uid="uid://brelx13h6ohja" path="res://ui/inventory/inventory_slot_ui.gd" id="1_1jobd"]
+[ext_resource type="Texture2D" uid="uid://4am8ahfgeye0" path="res://images/items_spritesheet.png" id="2_vmb2r"]
+
+[node name="InventorySlotUi" type="Control" unique_id=367789691]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1jobd")
+item_spritesheet = ExtResource("2_vmb2r")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1467255473]
+z_index = 10
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=509351890]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.54509807, 0.54509807, 0.54509807, 0.47058824)
