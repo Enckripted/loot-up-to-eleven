@@ -7,7 +7,7 @@ signal item_changed
 var item: Item
 
 func _init() -> void:
-	item_changed.connect(func(): print("emit item_changed"))
+	pass
 
 func empty():
 	return item == null
@@ -24,3 +24,8 @@ func pop() -> Item:
 	item = null
 	item_changed.emit()
 	return ret
+
+func swap(slot: InventorySlot):
+	var it := pop()
+	add(slot.pop())
+	slot.add(it)

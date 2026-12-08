@@ -1,16 +1,17 @@
 class_name InventorySlotUi
 extends Control
 
+signal drop_finished
+
 @export var item_spritesheet: Texture2D
 
-@onready var texture_rect = $TextureRect
+@onready var texture_rect := $TextureRect as TextureRect
 
 var inventory_slot: InventorySlot
 
 var atlas_tex := AtlasTexture.new()
 
 func _on_item_changed():
-	print("ok")
 	if inventory_slot.empty():
 		set_empty_texture()
 		return
@@ -18,6 +19,27 @@ func _on_item_changed():
 	var item = ItemTable.get_item_with_id(inventory_slot.item.id)
 	var sheet_pos = item.sheet_pos
 	set_tex_region(Rect2(16*sheet_pos.x, 16*sheet_pos.y, 16, 16))
+
+func _on_drop_finished():
+	texture_rect.visible = true
+
+func _get_drag_data(_at_position: Vector2) -> Variant:
+	var preview_tex = texture_rect.duplicate()
+	set_drag_preview(preview_tex)
+	texture_rect.visible = false
+
+	return self
+
+func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
+	return data is InventorySlotUi
+
+func _drop_data(_at_position: Vector2, data: Variant) -> void:
+	if not (data is InventorySlotUi):
+		return
+
+	var other_slot = data as InventorySlotUi
+	other_slot.inventory_slot.swap(inventory_slot)
+	other_slot.drop_finished.emit() #let that slot handle any behavior it needs to
 
 func set_empty_texture():
 	texture_rect.texture = null
@@ -34,6 +56,6 @@ func _ready() -> void:
 
 	atlas_tex.atlas = item_spritesheet
 	set_empty_texture()
-	
-	print(inventory_slot.item_changed)
+
 	inventory_slot.item_changed.connect(_on_item_changed)
+	drop_finished.connect(_on_drop_finished)
