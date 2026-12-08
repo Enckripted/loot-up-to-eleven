@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://boe0pcsnvl4my"]
+
+[ext_resource type="Script" uid="uid://mjsyj060bxvl" path="res://ui/menus/battle_menu.gd" id="1_hfpu7"]
+
+[node name="BattleMenu" type="Control" unique_id=1278068407]
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -752.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0)
+script = ExtResource("1_hfpu7")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2084505975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BattleLabel" type="Label" parent="CenterContainer" unique_id=211923746]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+text = "there should be something other than this here"

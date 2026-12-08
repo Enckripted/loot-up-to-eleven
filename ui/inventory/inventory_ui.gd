@@ -3,7 +3,7 @@ extends Control
 
 @export var inventory_slot_scene: PackedScene
 
-@onready var grid_container = $GridContainer
+@onready var grid_container = $MarginContainer/GridContainer
 
 var inventory: Inventory
 
