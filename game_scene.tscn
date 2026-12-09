@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://q0uguxrysr0r" path="res://game_scene.gd" id="1_mlf6e"]
 [ext_resource type="PackedScene" uid="uid://b0ad806jnlvlu" path="res://ui/inventory/inventory_ui.tscn" id="2_v1wow"]
 [ext_resource type="PackedScene" uid="uid://p2m5ctpvcnu8" path="res://ui/menu_selector.tscn" id="3_mixcd"]
-[ext_resource type="PackedScene" uid="uid://boe0pcsnvl4my" path="res://ui/menus/battle_menu.tscn" id="4_mixcd"]
+[ext_resource type="PackedScene" uid="uid://boe0pcsnvl4my" path="res://ui/menus/battle/battle_menu.tscn" id="4_mixcd"]
 
 [node name="GameScene" type="Node" unique_id=1088191696]
 script = ExtResource("1_mlf6e")

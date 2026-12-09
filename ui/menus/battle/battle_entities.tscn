@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b8ndxvsy8ps5s"]
+
+[ext_resource type="Script" uid="uid://do4xthx0ka23y" path="res://ui/menus/battle/battle_entities.gd" id="1_fsne1"]
+[ext_resource type="PackedScene" uid="uid://cgysxtrnolqj" path="res://ui/menus/battle/battle_entity_ui.tscn" id="2_o4b6x"]
+
+[node name="BattleEntities" type="HBoxContainer" unique_id=528301683]
+custom_minimum_size = Vector2(400, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fsne1")
+battle_entity_scene = ExtResource("2_o4b6x")
+
+[node name="Heroes" type="HBoxContainer" parent="." unique_id=1242678605]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Enemies" type="HBoxContainer" parent="." unique_id=732228542]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2

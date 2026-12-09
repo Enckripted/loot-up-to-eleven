@@ -1,15 +1,43 @@
 extends Control
 
 @onready var battle_label := $CenterContainer/BattleLabel as Label
+@onready var battle_entites_ui := $BattleEntities as BattleEntities
 
 var battle: Battle
-# Called when the node enters the scene tree for the first time.
+
+var nextHeroes: Array[Hero] = []
+var nextEnemies: Array[Enemy] = []
+
+func _on_heroes_won():
+	nextHeroes = battle.heroes
+	nextEnemies = [
+		Enemy.new("TestEnemy1", 20),
+		Enemy.new("TestEnemy1", 20),
+	]
+
+func _on_enemies_won():
+	nextHeroes = [Hero.new("TestHero", 50, [1,1,1])]
+	nextEnemies = [
+		Enemy.new("TestEnemy1", 20),
+		Enemy.new("TestEnemy1", 20),
+	]
+
+func _on_finished_battle_anim():
+	battle.start_new_battle(nextHeroes, nextEnemies)
+
 func _ready() -> void:
 	battle = Battle.new()
+	battle_entites_ui.setup(battle)
+
 	battle.start_new_battle([Hero.new("TestHero", 50, [1,1,1])], [
 		Enemy.new("TestEnemy1", 20),
 		Enemy.new("TestEnemy1", 20),
 	])
+
+	battle.heroes_won_battle.connect(_on_heroes_won)
+	battle.enemies_won_battle.connect(_on_enemies_won)
+	battle_entites_ui.finished_battle_anim.connect(_on_finished_battle_anim)
+
 
 func _process(delta: float) -> void:
 	battle.tick(delta)

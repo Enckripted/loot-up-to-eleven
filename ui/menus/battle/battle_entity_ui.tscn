@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cgysxtrnolqj"]
+
+[ext_resource type="Script" uid="uid://cw6kr0h1j7mh0" path="res://ui/menus/battle/battle_entity_ui.gd" id="1_n5bln"]
+[ext_resource type="Texture2D" uid="uid://dap2p5dilp2as" path="res://images/icon.svg" id="1_tmh74"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(1, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ahog"]
+bg_color = Color(0.19607843, 1, 0.19607843, 1)
+
+[node name="BattleEntityUi" type="Control" unique_id=1704196115]
+custom_minimum_size = Vector2(64, 90)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1088.0
+offset_bottom = -558.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n5bln")
+death_fade_anim_time = 1.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=54912704]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tmh74")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=724683295]
+layout_mode = 0
+offset_top = 74.0
+offset_right = 65.0
+offset_bottom = 89.0
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_ty0te")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3ahog")
+value = 25.0
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="ProgressBar" unique_id=1822691595]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 7
+text = "50"
+horizontal_alignment = 1
+vertical_alignment = 1

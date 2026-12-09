@@ -1,8 +1,10 @@
 class_name Battle
+extends RefCounted
 
 signal hero_died(hero: Hero)
 signal enemy_died(enemy: Enemy)
 
+signal starting_battle
 signal heroes_won_battle
 signal enemies_won_battle
 
@@ -19,7 +21,6 @@ func on_hero_killed(hero: Hero):
 	try_end_battle()
 
 func on_enemy_killed(enemy: Enemy):
-	print("enemy kill")
 	var ind = enemies.find(enemy)
 	assert(ind != -1)
 	enemies.pop_at(ind)
@@ -32,10 +33,13 @@ func start_new_battle(_heroes: Array[Hero], _enemies: Array[Enemy]):
 	enemies = _enemies
 
 	for hero in heroes:
-		hero.killed.connect(on_hero_killed.bind(hero))
+		if not hero.killed.is_connected(on_hero_killed):
+			hero.killed.connect(on_hero_killed.bind(hero))
 	for enemy in enemies:
-		enemy.killed.connect(on_enemy_killed.bind(enemy))
+		if not enemy.killed.is_connected(on_enemy_killed): #just in case
+			enemy.killed.connect(on_enemy_killed.bind(enemy))
 	battle_ongoing = true
+	starting_battle.emit()
 
 func try_end_battle():
 	var ended := false

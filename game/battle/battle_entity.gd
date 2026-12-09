@@ -14,7 +14,6 @@ var selected_attack: Attack
 var time_casting: float
 
 func kill():
-	print(killed.get_connections())
 	killed.emit()
 
 func heal_for(heal: int):
@@ -46,7 +45,6 @@ func _take_turn(delta: float, opponents: Array[BattleEntity]):
 		start_attack_cast()
 	
 	time_casting = min(selected_attack.cast_time, time_casting+delta)
-	#print(selected_attack.cast_time, " ", time_casting+delta, " ")
 	if time_casting == selected_attack.cast_time:
 		attack_cast(opponents)
 
