@@ -14,7 +14,6 @@ func add_hero(hero: Hero):
 	var nscene = battle_entity_scene.instantiate() as BattleEntityUi
 	nscene.setup(hero)
 	heroes_container.add_child(nscene)
-	print("added")
 
 func add_enemy(enemy: Enemy):
 	var nscene = battle_entity_scene.instantiate() as BattleEntityUi

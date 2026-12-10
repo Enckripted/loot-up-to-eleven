@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://drc7t7d6omjxq"]
+
+[ext_resource type="Script" uid="uid://cqmcggdidhr40" path="res://game/items/item_table.gd" id="1_27v0c"]
+[ext_resource type="Script" uid="uid://ch2qi0fpwnhy6" path="res://game/items/item.gd" id="2_16uhn"]
+[ext_resource type="Script" uid="uid://711ah6aurfr2" path="res://game/items/entity_stats.gd" id="3_1aarc"]
+
+[sub_resource type="Resource" id="Resource_bn5ri"]
+script = ExtResource("3_1aarc")
+metadata/_custom_type_script = "uid://711ah6aurfr2"
+
+[sub_resource type="Resource" id="Resource_3ahog"]
+script = ExtResource("2_16uhn")
+name = "Bronze Ingot"
+sheet_pos = Vector2(0, 12)
+stat_boost = SubResource("Resource_bn5ri")
+metadata/_custom_type_script = "uid://ch2qi0fpwnhy6"
+
+[node name="ItemTable" type="Node" unique_id=576455048]
+script = ExtResource("1_27v0c")
+_items_to_add = Array[ExtResource("2_16uhn")]([SubResource("Resource_3ahog")])

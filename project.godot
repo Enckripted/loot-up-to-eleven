@@ -17,7 +17,8 @@ config/icon="res://images/icon.svg"
 
 [autoload]
 
-ItemTable="*uid://cqmcggdidhr40"
+ItemTable="*uid://drc7t7d6omjxq"
+EnemyTable="*uid://db6hojkpjnm51"
 
 [display]
 

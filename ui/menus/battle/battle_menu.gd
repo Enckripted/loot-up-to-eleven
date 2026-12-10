@@ -8,19 +8,20 @@ var battle: Battle
 var nextHeroes: Array[Hero] = []
 var nextEnemies: Array[Enemy] = []
 
+func gen_enemies() -> Array[Enemy]:
+	var test_enemy = EnemyTable.get_enemy_with_id("test_enemy")
+	return [
+		Enemy.init_from_def(test_enemy),
+		Enemy.init_from_def(test_enemy),
+	]
+
 func _on_heroes_won():
 	nextHeroes = battle.heroes
-	nextEnemies = [
-		Enemy.new("TestEnemy1", 20),
-		Enemy.new("TestEnemy1", 20),
-	]
+	nextEnemies = gen_enemies()
 
 func _on_enemies_won():
 	nextHeroes = [Hero.new("TestHero", 50, [1,1,1])]
-	nextEnemies = [
-		Enemy.new("TestEnemy1", 20),
-		Enemy.new("TestEnemy1", 20),
-	]
+	nextEnemies = gen_enemies()
 
 func _on_finished_battle_anim():
 	battle.start_new_battle(nextHeroes, nextEnemies)
@@ -29,10 +30,8 @@ func _ready() -> void:
 	battle = Battle.new()
 	battle_entites_ui.setup(battle)
 
-	battle.start_new_battle([Hero.new("TestHero", 50, [1,1,1])], [
-		Enemy.new("TestEnemy1", 20),
-		Enemy.new("TestEnemy1", 20),
-	])
+	
+	battle.start_new_battle([Hero.new("TestHero", 50, [1,1,1])], gen_enemies())
 
 	battle.heroes_won_battle.connect(_on_heroes_won)
 	battle.enemies_won_battle.connect(_on_enemies_won)
