@@ -1,3 +1,4 @@
+class_name GameScene
 extends Node
 
 @onready var inventory_ui = $InventoryUi as InventoryUi

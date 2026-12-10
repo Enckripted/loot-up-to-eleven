@@ -6,7 +6,7 @@ func add_attack(attack: Attack, weight: float):
 
 func roll() -> Attack:
 	var i = _roll_ind()
-	return items[i] as Attack
+	return _items[i] as Attack
 
 """
 func copy() -> AttackProbTable:

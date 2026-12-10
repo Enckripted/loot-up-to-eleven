@@ -5,6 +5,7 @@ signal finished_battle_anim
 
 @export var battle_entity_scene: PackedScene
 
+@onready var game_scene = get_tree().current_scene as GameScene
 @onready var heroes_container = $Heroes
 @onready var enemies_container = $Enemies
 
@@ -57,8 +58,10 @@ func _on_starting_battle():
 func _on_hero_died(_hero: Hero):
 	pass
 
-func _on_enemy_died(_enemy: Enemy):
-	pass
+func _on_enemy_died(enemy: Enemy):
+	var drops := enemy.roll_item_drops()
+	for drop in drops:
+		game_scene.player_inventory.add_item(drop)
 
 #for both of these functions: we want to send the signal once all dead bodies have cleared
 func _on_heroes_won():

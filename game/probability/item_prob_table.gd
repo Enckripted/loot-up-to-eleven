@@ -6,7 +6,7 @@ func add_item(item: Item, weight: float):
 
 func roll() -> Item:
 	var i = _roll_ind()
-	return items[i] as Item
+	return _items[i] as Item
 
 """
 func copy() -> ItemProbTable:
