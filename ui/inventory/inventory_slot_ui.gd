@@ -1,5 +1,5 @@
 class_name InventorySlotUi
-extends Control
+extends PanelContainer
 
 signal drop_finished
 

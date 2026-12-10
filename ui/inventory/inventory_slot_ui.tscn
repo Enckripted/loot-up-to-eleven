@@ -3,28 +3,28 @@
 [ext_resource type="Script" uid="uid://brelx13h6ohja" path="res://ui/inventory/inventory_slot_ui.gd" id="1_1jobd"]
 [ext_resource type="Texture2D" uid="uid://4am8ahfgeye0" path="res://images/items_spritesheet.png" id="2_vmb2r"]
 
-[node name="InventorySlotUi" type="Control" unique_id=367789691]
-layout_mode = 3
-anchors_preset = 0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(0.47058824, 0.47058824, 0.47058824, 0.47058824)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="InventorySlotUi" type="PanelContainer" unique_id=160273299]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
 script = ExtResource("1_1jobd")
 item_spritesheet = ExtResource("2_vmb2r")
 
 [node name="DragContainer" type="Control" parent="." unique_id=522593169]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
+mouse_filter = 1
 
 [node name="TextureRect" type="TextureRect" parent="DragContainer" unique_id=1467255473]
 z_index = 10
 layout_mode = 1
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 50.0
+offset_bottom = 50.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=509351890]
-layout_mode = 1
-offset_right = 40.0
-offset_bottom = 40.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
-mouse_filter = 1
-color = Color(0.54509807, 0.54509807, 0.54509807, 0.47058824)

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dw088ixmin1it"]
+
+[ext_resource type="PackedScene" uid="uid://bf3ylsajaxtts" path="res://ui/inventory/inventory_slot_ui.tscn" id="1_tutwp"]
+[ext_resource type="Script" uid="uid://ctt66u1wc5b6y" path="res://ui/inventory/trash_slot_ui.gd" id="2_8eff7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ho40j"]
+bg_color = Color(1, 0.54509807, 0.54509807, 0.47058824)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="TrashSlotUi" unique_id=160273299 instance=ExtResource("1_tutwp")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho40j")
+script = ExtResource("2_8eff7")
