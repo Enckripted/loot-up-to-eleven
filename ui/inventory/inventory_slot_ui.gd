@@ -5,7 +5,8 @@ signal drop_finished
 
 @export var item_spritesheet: Texture2D
 
-@onready var texture_rect := $TextureRect as TextureRect
+@onready var drag_container := $DragContainer as Control
+@onready var texture_rect := $DragContainer/TextureRect as TextureRect
 
 var inventory_slot: InventorySlot
 
@@ -24,8 +25,10 @@ func _on_drop_finished():
 	texture_rect.visible = true
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	var preview_tex = texture_rect.duplicate()
-	set_drag_preview(preview_tex)
+	var drag_preview := drag_container.duplicate()
+	var drag_tex := drag_preview.get_node("TextureRect") as TextureRect
+	drag_tex.position = Vector2(-drag_tex.size.x/2, -drag_tex.size.y/2)
+	set_drag_preview(drag_preview)
 	texture_rect.visible = false
 
 	return self
