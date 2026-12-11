@@ -13,7 +13,6 @@ signal finished_battle_anim
 @onready var heroes_container = $Heroes
 @onready var enemies_container = $Enemies
 
-
 var battle: Battle
 
 func add_hero(hero: Hero) -> BattleEntityUi:
@@ -72,6 +71,7 @@ func _on_starting_battle():
 			enemy.healed_for.disconnect(_on_entity_heal)
 		enemy.healed_for.connect(_on_entity_heal.bind(ui_obj))
 
+#so much duplicated code but wtever :(
 func _on_entity_damage(amount: int, ui_obj: BattleEntityUi):
 	var ndnum = damage_num_scene.instantiate() as DamageNumber
 	ndnum.global_position = ui_obj.global_position + damage_num_offset
@@ -79,7 +79,10 @@ func _on_entity_damage(amount: int, ui_obj: BattleEntityUi):
 	get_tree().current_scene.add_child(ndnum)
 
 func _on_entity_heal(amount: int, ui_obj: BattleEntityUi):
-	pass
+	var ndnum = damage_num_scene.instantiate() as DamageNumber
+	ndnum.global_position = ui_obj.global_position + damage_num_offset
+	ndnum.setup(amount, true)
+	get_tree().current_scene.add_child(ndnum)
 
 #these are seperate because we will likely need to animate differently based on scenario
 func _on_hero_died(_hero: Hero):

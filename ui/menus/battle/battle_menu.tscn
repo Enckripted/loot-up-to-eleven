@@ -15,6 +15,7 @@ grow_horizontal = 0
 grow_vertical = 2
 pivot_offset_ratio = Vector2(1, 0)
 script = ExtResource("1_hfpu7")
+gear_selector_scene = ExtResource("3_od8og")
 
 [node name="BattleEntities" parent="." unique_id=528301683 instance=ExtResource("2_wpbjv")]
 layout_mode = 1
@@ -43,12 +44,9 @@ custom_minimum_size = Vector2(400, 300)
 layout_mode = 2
 text = "there should be something other than this here"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1940712185]
+[node name="SelectorContainer" type="VBoxContainer" parent="." unique_id=1940712185]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 420.0
 offset_bottom = 60.0
-
-[node name="HeroGearSelector" parent="VBoxContainer" unique_id=410825924 instance=ExtResource("3_od8og")]
-layout_mode = 2

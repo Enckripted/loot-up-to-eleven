@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://bjt0qj5qr37d7"]
 
-[ext_resource type="Script" uid="uid://brelx13h6ohja" path="res://ui/inventory/inventory_slot_ui.gd" id="1_15l6n"]
+[ext_resource type="Script" uid="uid://fuesc5x0di05" path="res://ui/menus/battle/hero_gear_selector.gd" id="1_odiwf"]
+[ext_resource type="PackedScene" uid="uid://bf3ylsajaxtts" path="res://ui/inventory/inventory_slot_ui.tscn" id="2_odiwf"]
 
 [node name="HeroGearSelector" type="PanelContainer" unique_id=410825924]
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_odiwf")
+inventory_slot_scene = ExtResource("2_odiwf")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=104841754]
 layout_mode = 2
@@ -22,33 +25,3 @@ text = "HeroName"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=327263775]
 layout_mode = 2
-
-[node name="InventorySlotUi" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1807261433]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-script = ExtResource("1_15l6n")
-metadata/_custom_type_script = "uid://brelx13h6ohja"
-
-[node name="InventorySlotUi2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=421809573]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-script = ExtResource("1_15l6n")
-metadata/_custom_type_script = "uid://brelx13h6ohja"
-
-[node name="InventorySlotUi3" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1654675468]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-script = ExtResource("1_15l6n")
-metadata/_custom_type_script = "uid://brelx13h6ohja"
-
-[node name="InventorySlotUi4" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1483940078]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-script = ExtResource("1_15l6n")
-metadata/_custom_type_script = "uid://brelx13h6ohja"
-
-[node name="InventorySlotUi5" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=223660758]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-script = ExtResource("1_15l6n")
-metadata/_custom_type_script = "uid://brelx13h6ohja"

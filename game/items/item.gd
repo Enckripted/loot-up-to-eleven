@@ -10,8 +10,11 @@ enum Type{
 }
 
 enum GearType{
-	Helmet,
-	Chestplate,
+	Helmet = 0,
+	Chestplate = 1,
+	Leggings = 2,
+	Boots = 3,
+	Weapon = 4,
 }
 
 @export var id: int

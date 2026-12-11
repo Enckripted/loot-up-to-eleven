@@ -1,12 +1,20 @@
 extends Control
 
+@export var gear_selector_scene: PackedScene
+
 @onready var battle_label := $CenterContainer/BattleLabel as Label
 @onready var battle_entites_ui := $BattleEntities as BattleEntities
+@onready var selector_container := $SelectorContainer as VBoxContainer
 
 var battle: Battle
 
 var nextHeroes: Array[Hero] = []
 var nextEnemies: Array[Enemy] = []
+
+func add_gear_selector(hero: Hero):
+	var nscene = gear_selector_scene.instantiate() as HeroGearSelector
+	nscene.setup(hero)
+	selector_container.add_child(nscene)
 
 func gen_enemies() -> Array[Enemy]:
 	var test_enemy = EnemyTable.get_enemy_with_id("test_enemy")
@@ -14,6 +22,19 @@ func gen_enemies() -> Array[Enemy]:
 		Enemy.init_from_def(test_enemy),
 		Enemy.init_from_def(test_enemy),
 	]
+
+func start_battle():
+	for hero in nextHeroes:
+		var taken := false
+		for selector in selector_container.get_children():
+			selector = selector as HeroGearSelector
+			if selector.hero == hero:
+				taken = true
+				break
+		if not taken:
+			add_gear_selector(hero)
+
+	battle.start_new_battle(nextHeroes, nextEnemies)
 
 func _on_heroes_won():
 	nextHeroes = battle.heroes
@@ -24,14 +45,15 @@ func _on_enemies_won():
 	nextEnemies = gen_enemies()
 
 func _on_finished_battle_anim():
-	battle.start_new_battle(nextHeroes, nextEnemies)
+	start_battle()
 
 func _ready() -> void:
 	battle = Battle.new()
 	battle_entites_ui.setup(battle)
 
-	
-	battle.start_new_battle([Hero.new("TestHero", 50, [1,1,1])], gen_enemies())
+	nextHeroes = [Hero.new("TestHero", 50, [1,1,1])]
+	nextEnemies = gen_enemies()
+	start_battle()
 
 	battle.heroes_won_battle.connect(_on_heroes_won)
 	battle.enemies_won_battle.connect(_on_enemies_won)
