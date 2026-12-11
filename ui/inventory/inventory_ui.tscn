@@ -35,7 +35,6 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="TrashSlotUi" parent="MarginContainer/VBoxContainer/Toolbar" unique_id=160273299 instance=ExtResource("3_8a20s")]
-custom_minimum_size = Vector2(0, 0)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0

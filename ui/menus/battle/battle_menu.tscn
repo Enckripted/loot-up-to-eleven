@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mjsyj060bxvl" path="res://ui/menus/battle/battle_menu.gd" id="1_hfpu7"]
 [ext_resource type="PackedScene" uid="uid://b8ndxvsy8ps5s" path="res://ui/menus/battle/battle_entities.tscn" id="2_wpbjv"]
+[ext_resource type="PackedScene" uid="uid://bjt0qj5qr37d7" path="res://ui/menus/battle/hero_gear_selector.tscn" id="3_od8og"]
 
 [node name="BattleMenu" type="Control" unique_id=1278068407]
 layout_mode = 3
@@ -41,3 +42,13 @@ grow_vertical = 2
 custom_minimum_size = Vector2(400, 300)
 layout_mode = 2
 text = "there should be something other than this here"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1940712185]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 60.0
+
+[node name="HeroGearSelector" parent="VBoxContainer" unique_id=410825924 instance=ExtResource("3_od8og")]
+layout_mode = 2

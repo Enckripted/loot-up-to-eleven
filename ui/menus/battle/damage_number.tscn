@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bt4bb868k7slc"]
+
+[ext_resource type="Script" uid="uid://do1t0hj4o5pt8" path="res://ui/menus/battle/damage_number.gd" id="1_ihss8"]
+
+[node name="DamageNumber" type="CenterContainer" unique_id=964390381]
+offset_right = 10.0
+offset_bottom = 23.0
+script = ExtResource("1_ihss8")
+heal_color = Color(0, 1, 0, 1)
+anim_duration = 1.0
+
+[node name="Label" type="Label" parent="." unique_id=455369]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "5"
+horizontal_alignment = 1
