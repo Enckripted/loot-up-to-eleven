@@ -10,7 +10,7 @@ var rejections: Array[Callable] = []
 func _verify(_item: Item):
 	var ok := true
 	for f in rejections:
-		ok = ok && f.call(_item)
+		ok = ok && _item != null && f.call(_item)
 	return ok
 
 func empty():

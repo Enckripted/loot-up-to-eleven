@@ -17,6 +17,28 @@ enum GearType{
 	Weapon = 4,
 }
 
+static func str_of_type(t: Type) -> String:
+	if t == Type.Material:
+		return "Material"
+	elif t == Type.Gear:
+		return "Gear"
+	else:
+		return "Consumable"
+
+static func str_of_gear_type(t: GearType) -> String:
+	if t == GearType.Helmet:
+		return "Helmet"
+	elif t == GearType.Chestplate:
+		return "Chestplate"
+	elif t == GearType.Leggings:
+		return "Leggings"
+	elif t == GearType.Boots:
+		return "Boots"
+	elif t == GearType.Weapon:
+		return "Weapon"
+	else:
+		return "Unknown"
+
 @export var id: int
 @export var name: String
 @export var sheet_pos: Vector2
@@ -26,6 +48,10 @@ enum GearType{
 @export_group("Gear Stats")
 @export var gear_type: GearType
 @export var stat_boost: EntityStats
+
+## just adds a positive sign to numbers that are >= 0
+func int_to_change_str(n: int):
+	return "%s%d" % ["+" if n >= 0 else "-", n]
 
 func set_gear_type(_gear_type: GearType) -> Item:
 	assert(type == Type.Gear)
@@ -37,10 +63,34 @@ func set_stat_boost(_stat_boost: EntityStats) -> Item:
 	stat_boost = _stat_boost
 	return self
 
+func get_tooltip() -> String:
+	var tooltip: Array[String] = []
+	tooltip.append("[b]%s[/b]" % name)
+	tooltip.append("[color=gray][i]%s[/i][/color]" % (str_of_type(type) if type != Type.Gear else str_of_gear_type(gear_type)))
+	
+	if type != Type.Gear:
+		return "\n".join(tooltip)
+
+	print(stat_boost)
+	#from here on out everything else is pretty much just for gear
+	tooltip.append("")
+	var stat_words: Array[String]
+	if stat_boost.strength != 0:
+		stat_words.append("STR %s" % int_to_change_str(stat_boost.strength))
+	if stat_boost.dexterity != 0:
+		stat_words.append("DEX %s" % int_to_change_str(stat_boost.dexterity))
+	if stat_boost.constitution != 0:
+		stat_words.append("CONS %s" % int_to_change_str(stat_boost.constitution))
+	tooltip.append(" - ".join(stat_words))
+
+	return "\n".join(tooltip)
+
 func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)
 	item.gear_type = gear_type
-	item.stat_boost = stat_boost
+	print("start ", stat_boost)
+	item.stat_boost = stat_boost.copy()
+	print("end", item.stat_boost)
 	return item
 
 static func create(_id:int, _name:String, _sheet_pos:Vector2, _type: Type) -> Item:
@@ -51,3 +101,5 @@ func _init(_id:=0, _name:="", _sheet_pos:=Vector2.ZERO, _type:=Type.Material) ->
 	name = _name
 	sheet_pos = _sheet_pos
 	type = _type
+	stat_boost = EntityStats.new()
+	print(stat_boost.strength)

@@ -42,6 +42,7 @@ grow_vertical = 2
 [node name="BattleLabel" type="Label" parent="CenterContainer" unique_id=211923746]
 custom_minimum_size = Vector2(400, 300)
 layout_mode = 2
+mouse_filter = 1
 text = "there should be something other than this here"
 
 [node name="SelectorContainer" type="VBoxContainer" parent="." unique_id=1940712185]

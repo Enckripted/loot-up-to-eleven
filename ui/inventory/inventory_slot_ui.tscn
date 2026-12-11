@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://brelx13h6ohja" path="res://ui/inventory/inventory_slot_ui.gd" id="1_1jobd"]
 [ext_resource type="Texture2D" uid="uid://4am8ahfgeye0" path="res://images/items_spritesheet.png" id="2_vmb2r"]
+[ext_resource type="PackedScene" uid="uid://d3rwvfh8ce1sh" path="res://ui/inventory/tooltip_label.tscn" id="3_3qa3f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
 bg_color = Color(0.47058824, 0.47058824, 0.47058824, 0.47058824)
@@ -17,6 +18,7 @@ offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
 script = ExtResource("1_1jobd")
 item_spritesheet = ExtResource("2_vmb2r")
+tooltip_label_scene = ExtResource("3_3qa3f")
 
 [node name="DragContainer" type="Control" parent="." unique_id=522593169]
 layout_mode = 2

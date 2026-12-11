@@ -1,12 +1,16 @@
 class_name EntityStats
 extends Resource
 
-@export var strength: int
-@export var dexterity: int
-@export var constitution: int
+@export var strength := 0
+@export var dexterity := 0
+@export var constitution := 0
 
-static func create(stats: Array[int]):
+func copy() -> EntityStats:
+	return EntityStats.create([strength, dexterity, constitution])
+
+static func create(stats: Array[int]) -> EntityStats:
 	var es = EntityStats.new()
 	es.strength = stats[0]
 	es.dexterity = stats[1]
 	es.constitution = stats[2]
+	return es

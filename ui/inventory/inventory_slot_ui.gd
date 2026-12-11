@@ -4,6 +4,7 @@ extends PanelContainer
 signal drop_finished
 
 @export var item_spritesheet: Texture2D
+@export var tooltip_label_scene: PackedScene
 
 @onready var drag_container := $DragContainer as Control
 @onready var texture_rect := $DragContainer/TextureRect as TextureRect
@@ -15,14 +16,23 @@ var atlas_tex := AtlasTexture.new()
 func _on_item_changed():
 	if inventory_slot.empty():
 		set_empty_texture()
+		tooltip_text = ""
 		return
 	
 	var item = ItemTable.get_item_with_id(inventory_slot.item.id)
 	var sheet_pos = item.sheet_pos
 	set_tex_region(Rect2(16*sheet_pos.x, 16*sheet_pos.y, 16, 16))
+	tooltip_text = item.get_tooltip()
 
 func _on_drop_finished():
 	texture_rect.visible = true
+
+func _make_custom_tooltip(for_text: String) -> RichTextLabel:
+	if for_text == "":
+		return null
+	var rich_text := tooltip_label_scene.instantiate() as RichTextLabel
+	rich_text.text = for_text
+	return rich_text
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	var drag_preview := drag_container.duplicate()

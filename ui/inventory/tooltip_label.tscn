@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d3rwvfh8ce1sh"]
+
+[node name="TooltipLabel" type="RichTextLabel" unique_id=1447500935]
+custom_minimum_size = Vector2(200, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+bbcode_enabled = true
+text = "[b]Name[/b]"
+fit_content = true
+scroll_active = false
