@@ -6,8 +6,10 @@ extends Node
 var player_inventory = Inventory.new(50)
 
 func _ready() -> void:
-	var test = ItemTable.get_item_with_id("helmet_bronze")
+	player_inventory.add_item(ItemTable.copy_item_with_id("helmet_bronze"))
+	player_inventory.add_item(ItemTable.copy_item_with_id("chestplate_bronze"))
+	player_inventory.add_item(ItemTable.copy_item_with_id("boots_bronze"))
+	player_inventory.add_item(ItemTable.copy_item_with_id("sword_bronze"))
+	player_inventory.add_item(ItemTable.copy_item_with_id("shield_bronze"))
 
 	inventory_ui.setup(player_inventory)
-	for i in range(3):
-		player_inventory.add_item(test.copy())

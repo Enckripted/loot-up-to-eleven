@@ -8,7 +8,7 @@ extends PanelContainer
 @onready var slot_container = $MarginContainer/VBoxContainer/HBoxContainer
 
 var hero: Hero
-var dumb: Array[String] = ["He", "Ch", "Le", "Bo", "We"]
+var dumb: Array[String] = ["He", "Ch", "Bo", "Ma"]
 
 func _on_hero_killed():
 	queue_free()

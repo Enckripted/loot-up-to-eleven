@@ -4,6 +4,8 @@ extends Resource
 
 signal durability_changed
 
+const MIN_DURABILITY_ROLL_DIVISOR := 4
+
 enum Type {
 	Material,
 	Gear,
@@ -13,9 +15,8 @@ enum Type {
 enum GearType {
 	Helmet = 0,
 	Chestplate = 1,
-	Leggings = 2,
-	Boots = 3,
-	Weapon = 4,
+	Boots = 2,
+	MainHand = 3,
 }
 
 static func str_of_type(t: Type) -> String:
@@ -31,12 +32,10 @@ static func str_of_gear_type(t: GearType) -> String:
 		return "Helmet"
 	elif t == GearType.Chestplate:
 		return "Chestplate"
-	elif t == GearType.Leggings:
-		return "Leggings"
 	elif t == GearType.Boots:
 		return "Boots"
-	elif t == GearType.Weapon:
-		return "Weapon"
+	elif t == GearType.MainHand:
+		return "Main Hand"
 	else:
 		return "Unknown"
 
@@ -52,10 +51,15 @@ static func str_of_gear_type(t: GearType) -> String:
 @export var max_gear_durability: int
 
 var gear_durability: int
+var custom_desc: String
+var custom_behavior: Array[Callable] = []
+
+## crimes against humanity
+var is_shield := false
 
 ## just adds a positive sign to numbers that are >= 0
 func int_to_change_str(n: int):
-	return "%s%d" % ["+" if n >= 0 else "-", n]
+	return "%s%d" % ["+" if n >= 0 else "", n]
 
 func set_gear_type(_gear_type: GearType) -> Item:
 	assert(type == Type.Gear)
@@ -73,23 +77,38 @@ func set_max_durability(_max_durability: int) -> Item:
 	gear_durability = _max_durability
 	return self
 
+func set_custom_desc(_custom_desc: String) -> Item:
+	self.custom_desc = _custom_desc
+	return self
+
+func set_shield_flag() -> Item:
+	self.is_shield = true
+	return self
+
+## All callables passed are expected to take a first parameter of Hero
+## These will run before attack damage calculations, one at a time for gear
+func add_custom_behavior(_behavior: Callable) -> Item:
+	self.custom_behavior.append(_behavior)
+	return self
+
 func get_tooltip() -> String:
 	var tooltip: Array[String] = []
 	tooltip.append("[b]%s[/b] " % name + ("%d/%d" % [gear_durability, max_gear_durability] if type == Type.Gear else ""))
-	tooltip.append("[color=gray][i]%s[/i][/color]" % (str_of_type(type) if type != Type.Gear else str_of_gear_type(gear_type)))
+	tooltip.append("[color=gray][i]%s[/i][/color]" % (str_of_type(type) if type != Type.Gear else (str_of_gear_type(gear_type) if not is_shield else "Shield")))
 	
-	if type != Type.Gear:
-		return "\n".join(tooltip)
+	if type == Type.Gear:
+		var stat_words: Array[String]
+		if stat_boost.strength != 0:
+			stat_words.append("STR %s" % int_to_change_str(stat_boost.strength))
+		if stat_boost.dexterity != 0:
+			stat_words.append("DEX %s" % int_to_change_str(stat_boost.dexterity))
+		if stat_boost.constitution != 0:
+			stat_words.append("CONS %s" % int_to_change_str(stat_boost.constitution))
+		tooltip.append(" - ".join(stat_words))
 
-	#from here on out everything else is pretty much just for gear
-	var stat_words: Array[String]
-	if stat_boost.strength != 0:
-		stat_words.append("STR %s" % int_to_change_str(stat_boost.strength))
-	if stat_boost.dexterity != 0:
-		stat_words.append("DEX %s" % int_to_change_str(stat_boost.dexterity))
-	if stat_boost.constitution != 0:
-		stat_words.append("CONS %s" % int_to_change_str(stat_boost.constitution))
-	tooltip.append(" - ".join(stat_words))
+	if custom_desc != "":
+		tooltip.append("")
+		tooltip.append(custom_desc)
 
 	return "\n".join(tooltip)
 
@@ -104,12 +123,19 @@ func reduce_durability(am: int):
 func is_broken() -> bool:
 	return gear_durability == 0
 
+func roll_gear_attributes() -> Item:
+	gear_durability = randi_range(max(1, max_gear_durability / MIN_DURABILITY_ROLL_DIVISOR), max_gear_durability)
+	return self
+
+## copies custom_behavior by reference because that shouldnt be modified on one weapon
 func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)
 	item.gear_type = gear_type
 	item.stat_boost = stat_boost.copy()
 	item.max_gear_durability = max_gear_durability
 	item.gear_durability = gear_durability
+	item.custom_desc = custom_desc
+	item.custom_behavior = custom_behavior
 	return item
 
 static func create(_id: String, _name: String, _sheet_pos: Vector2, _type: Type) -> Item:

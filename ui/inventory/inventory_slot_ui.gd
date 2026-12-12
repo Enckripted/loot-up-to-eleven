@@ -16,6 +16,8 @@ var slot_text: String
 
 var atlas_tex := AtlasTexture.new()
 
+var rich_text: RichTextLabel
+
 func _on_item_changed():
 	if inventory_slot.empty():
 		set_empty_texture()
@@ -28,11 +30,13 @@ func _on_item_changed():
 	set_tex_region(Rect2(16 * sheet_pos.x, 16 * sheet_pos.y, 16, 16))
 	
 	tooltip_text = item.get_tooltip()
+	if rich_text != null:
+		rich_text.text = tooltip_text
 
 	var is_gear = not inventory_slot.empty() and item.type == Item.Type.Gear
 	durability_bar.visible = is_gear
 	if is_gear:
-		durability_bar.value = item.gear_durability / item.max_gear_durability * 100
+		durability_bar.value = (item.gear_durability as float) / item.max_gear_durability * 100
 
 func _on_drop_finished():
 	drag_container.visible = true
@@ -40,7 +44,7 @@ func _on_drop_finished():
 func _make_custom_tooltip(for_text: String) -> RichTextLabel:
 	if for_text == "":
 		return null
-	var rich_text := tooltip_label_scene.instantiate() as RichTextLabel
+	rich_text = tooltip_label_scene.instantiate() as RichTextLabel
 	rich_text.text = for_text
 	return rich_text
 

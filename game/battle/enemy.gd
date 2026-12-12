@@ -29,6 +29,9 @@ func choose_target(opponents: Array[BattleEntity]) -> BattleEntity:
 func choose_attack() -> Attack:
 	return _attacks.roll()
 
+func modify_incoming_damage(damage: int) -> int:
+	return damage
+
 func roll_item_drops() -> Array[Item]:
 	if _item_drops.size() == 0:
 		return []
@@ -38,6 +41,8 @@ func roll_item_drops() -> Array[Item]:
 		#TODO: when we refactor items to use the same methodology as enemies change this back
 		var item := _item_drops.roll()
 		if item != null:
+			if item.type == Item.Type.Gear:
+				item.roll_gear_attributes()
 			drops.push_back(item.copy())
 	return drops
 

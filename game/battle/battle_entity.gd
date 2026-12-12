@@ -28,6 +28,8 @@ func heal_for(heal: int):
 	healed_for.emit(heal)
 
 func deal_damage(damage: int):
+	damage = modify_incoming_damage(damage)
+	
 	health = max(0, health-damage)
 	dealt_damage.emit(damage)
 	if health == 0:
@@ -61,11 +63,17 @@ func start_attack_cast():
 	selected_attack = choose_attack()
 	time_casting = 0
 
+func stop_attack_cast():
+	selected_attack = null
+	time_casting = 0
+
 func attack_cast(opponents: Array[BattleEntity]):
 	var target := choose_target(opponents)
 	selected_attack.cast_on_entity(target)
 	cast_attack.emit(selected_attack)
 	selected_attack = null
+
+@abstract func modify_incoming_damage(damage: int) -> int
 
 @abstract func choose_attack() -> Attack
 
