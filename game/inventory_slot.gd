@@ -1,7 +1,8 @@
 class_name InventorySlot
 extends RefCounted
 
-#for ui
+## this signal applies when an item has either been switched or has had important data modified
+## that could warrant changes in other places
 signal item_changed
 
 var item: Item
@@ -20,11 +21,19 @@ func add(_item: Item) -> bool:
 	if not empty() or not _verify(_item):
 		return false
 	item = _item
+
+	if item != null and item.type == Item.Type.Gear:
+		item.durability_changed.connect(item_changed.emit)
+
 	item_changed.emit()
 	return true
 
 func pop() -> Item:
 	var ret = item
+
+	if item != null and item.type == Item.Type.Gear:
+		item.durability_changed.disconnect(item_changed.emit)
+
 	item = null
 	item_changed.emit()
 	return ret

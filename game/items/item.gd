@@ -2,6 +2,8 @@
 class_name Item
 extends Resource
 
+signal durability_changed
+
 enum Type {
 	Material,
 	Gear,
@@ -80,7 +82,6 @@ func get_tooltip() -> String:
 		return "\n".join(tooltip)
 
 	#from here on out everything else is pretty much just for gear
-	tooltip.append("")
 	var stat_words: Array[String]
 	if stat_boost.strength != 0:
 		stat_words.append("STR %s" % int_to_change_str(stat_boost.strength))
@@ -92,8 +93,13 @@ func get_tooltip() -> String:
 
 	return "\n".join(tooltip)
 
+func repair_durability(am: int):
+	gear_durability = min(max_gear_durability, gear_durability + am)
+	durability_changed.emit()
+
 func reduce_durability(am: int):
 	gear_durability = max(gear_durability - am, 0)
+	durability_changed.emit()
 
 func is_broken() -> bool:
 	return gear_durability == 0

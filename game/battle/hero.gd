@@ -23,6 +23,9 @@ var gear_slots: Array[InventorySlot]
 
 var attack = Attack.new("Strike", 1.0)
 
+func _on_dealt_damage(_damage: int):
+	_wear_down_armor()
+
 func _gear_rejection(item: Item, only_accept_type: int):
 	return item.type == Item.Type.Gear and item.gear_type == only_accept_type
 
@@ -41,7 +44,7 @@ func _calc_stats():
 	for gear_slot in gear_slots:
 		#we assume verification of the item has already happened
 		var gear := gear_slot.item
-		if gear == null:
+		if gear == null || gear.gear_durability == 0:
 			continue
 		stats = stats.add(gear.stat_boost)
 
@@ -56,6 +59,15 @@ func _calc_stats():
 	set_max_health(_base_max_health + _hp_per_cons * stats.constitution)
 
 	stats_updated.emit()
+
+func _wear_down_armor():
+	var avail: Array[int] = []
+	for i in range(4):
+		if not gear_slots[i].empty() and gear_slots[i].item.gear_durability > 0:
+			avail.append(i)
+	if len(avail) == 0:
+		return
+	gear_slots[avail.pick_random()].item.reduce_durability(1)
 
 func choose_target(opponents: Array[BattleEntity]) -> BattleEntity:
 	assert(len(opponents) > 0)
@@ -77,3 +89,4 @@ func _init(_name: String, _max_health: int, hp_per_cons: int, _base_stats: Entit
 
 	base_stats = _base_stats
 	_initialize_gear_slots()
+	dealt_damage.connect(_on_dealt_damage)

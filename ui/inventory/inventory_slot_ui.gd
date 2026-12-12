@@ -20,12 +20,19 @@ func _on_item_changed():
 	if inventory_slot.empty():
 		set_empty_texture()
 		tooltip_text = ""
+		durability_bar.visible = false
 		return
 	
-	var item = ItemTable.get_item_with_id(inventory_slot.item.id)
+	var item = inventory_slot.item
 	var sheet_pos = item.sheet_pos
 	set_tex_region(Rect2(16 * sheet_pos.x, 16 * sheet_pos.y, 16, 16))
+	
 	tooltip_text = item.get_tooltip()
+
+	var is_gear = not inventory_slot.empty() and item.type == Item.Type.Gear
+	durability_bar.visible = is_gear
+	if is_gear:
+		durability_bar.value = item.gear_durability / item.max_gear_durability * 100
 
 func _on_drop_finished():
 	drag_container.visible = true
@@ -43,7 +50,6 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	var drag_bar := drag_preview.get_node("ProgressBar") as ProgressBar
 	var offset = Vector2(-drag_tex.size.x / 2, -drag_tex.size.y / 2)
 	drag_tex.position = offset
-	print(drag_bar.position, " ", offset)
 	drag_bar.offset_top -= offset.y
 	drag_bar.offset_bottom -= offset.y
 	#drag_bar.position.y -= offset.y
@@ -84,10 +90,4 @@ func _ready() -> void:
 
 	inventory_slot.item_changed.connect(_on_item_changed)
 	drop_finished.connect(_on_drop_finished)
-
-func _process(_delta: float) -> void:
-	var item = inventory_slot.item
-	var is_gear = not inventory_slot.empty() and item.type == Item.Type.Gear
-	durability_bar.visible = is_gear
-	if is_gear:
-		durability_bar.value = item.gear_durability / item.max_gear_durability * 100
+	_on_item_changed()

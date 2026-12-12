@@ -10,5 +10,4 @@ func _ready() -> void:
 
 	inventory_ui.setup(player_inventory)
 	for i in range(3):
-		player_inventory.add_item(test)
-	
+		player_inventory.add_item(test.copy())
