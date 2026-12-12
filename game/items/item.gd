@@ -1,15 +1,14 @@
-
 #TODO: learn how to turn this into a resource
 class_name Item
 extends Resource
 
-enum Type{
+enum Type {
 	Material,
 	Gear,
 	Consumable,
 }
 
-enum GearType{
+enum GearType {
 	Helmet = 0,
 	Chestplate = 1,
 	Leggings = 2,
@@ -66,9 +65,15 @@ func set_stat_boost(_stat_boost: EntityStats) -> Item:
 	stat_boost = _stat_boost
 	return self
 
+func set_max_durability(_max_durability: int) -> Item:
+	assert(_max_durability != 0, "Max durability of item cant be 0")
+	max_gear_durability = _max_durability
+	gear_durability = _max_durability
+	return self
+
 func get_tooltip() -> String:
 	var tooltip: Array[String] = []
-	tooltip.append("[b]%s[/b]" % name)
+	tooltip.append("[b]%s[/b] " % name + ("%d/%d" % [gear_durability, max_gear_durability] if type == Type.Gear else ""))
 	tooltip.append("[color=gray][i]%s[/i][/color]" % (str_of_type(type) if type != Type.Gear else str_of_gear_type(gear_type)))
 	
 	if type != Type.Gear:
@@ -88,7 +93,7 @@ func get_tooltip() -> String:
 	return "\n".join(tooltip)
 
 func reduce_durability(am: int):
-	gear_durability = max(gear_durability-am, 0)
+	gear_durability = max(gear_durability - am, 0)
 
 func is_broken() -> bool:
 	return gear_durability == 0
@@ -97,12 +102,14 @@ func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)
 	item.gear_type = gear_type
 	item.stat_boost = stat_boost.copy()
+	item.max_gear_durability = max_gear_durability
+	item.gear_durability = gear_durability
 	return item
 
-static func create(_id:String, _name:String, _sheet_pos:Vector2, _type: Type) -> Item:
+static func create(_id: String, _name: String, _sheet_pos: Vector2, _type: Type) -> Item:
 	return Item.new(_id, _name, _sheet_pos, _type)
 
-func _init(_id:="", _name:="", _sheet_pos:=Vector2.ZERO, _type:=Type.Material) -> void:
+func _init(_id := "", _name := "", _sheet_pos := Vector2.ZERO, _type := Type.Material) -> void:
 	id = _id
 	name = _name
 	sheet_pos = _sheet_pos

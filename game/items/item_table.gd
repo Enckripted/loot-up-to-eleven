@@ -4,6 +4,7 @@ extends Node
 @export var _items_to_add: Array[Item]
 var _items_to_add_code: Array[Item] = [
 	Item.create("helmet_bronze", "Bronze Helmet", Vector2(6, 11), Item.Type.Gear)
+	.set_max_durability(20)
 	.set_gear_type(Item.GearType.Helmet)
 	.set_stat_boost(EntityStats.new([1, 2, 1]))
 ]

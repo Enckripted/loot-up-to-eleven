@@ -16,3 +16,6 @@ script = ExtResource("2_8eff7")
 
 [node name="Label" parent="." index="0" unique_id=1569755675]
 text = "Tr"
+
+[node name="ProgressBar" parent="DragContainer" parent_id_path=PackedInt32Array(522593169) index="1" unique_id=435359965]
+visible = false

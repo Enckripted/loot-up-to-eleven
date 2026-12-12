@@ -8,6 +8,7 @@ signal drop_finished
 
 @onready var drag_container := $DragContainer as Control
 @onready var texture_rect := $DragContainer/TextureRect as TextureRect
+@onready var durability_bar := $DragContainer/ProgressBar as ProgressBar
 @onready var slot_label := $Label as Label
 
 var inventory_slot: InventorySlot
@@ -23,11 +24,11 @@ func _on_item_changed():
 	
 	var item = ItemTable.get_item_with_id(inventory_slot.item.id)
 	var sheet_pos = item.sheet_pos
-	set_tex_region(Rect2(16*sheet_pos.x, 16*sheet_pos.y, 16, 16))
+	set_tex_region(Rect2(16 * sheet_pos.x, 16 * sheet_pos.y, 16, 16))
 	tooltip_text = item.get_tooltip()
 
 func _on_drop_finished():
-	texture_rect.visible = true
+	drag_container.visible = true
 
 func _make_custom_tooltip(for_text: String) -> RichTextLabel:
 	if for_text == "":
@@ -39,9 +40,16 @@ func _make_custom_tooltip(for_text: String) -> RichTextLabel:
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	var drag_preview := drag_container.duplicate()
 	var drag_tex := drag_preview.get_node("TextureRect") as TextureRect
-	drag_tex.position = Vector2(-drag_tex.size.x/2, -drag_tex.size.y/2)
+	var drag_bar := drag_preview.get_node("ProgressBar") as ProgressBar
+	var offset = Vector2(-drag_tex.size.x / 2, -drag_tex.size.y / 2)
+	drag_tex.position = offset
+	print(drag_bar.position, " ", offset)
+	drag_bar.offset_top -= offset.y
+	drag_bar.offset_bottom -= offset.y
+	#drag_bar.position.y -= offset.y
+	
 	set_drag_preview(drag_preview)
-	texture_rect.visible = false
+	drag_container.visible = false
 
 	return self
 
@@ -54,16 +62,16 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 
 	var other_slot = data as InventorySlotUi
 	other_slot.inventory_slot.swap(inventory_slot)
-	other_slot.drop_finished.emit() #let that slot handle any behavior it needs to
+	other_slot.drop_finished.emit() # let that slot handle any behavior it needs to
 
 func set_empty_texture():
 	texture_rect.texture = null
 
-func set_tex_region(r:Rect2):
+func set_tex_region(r: Rect2):
 	texture_rect.texture = atlas_tex
 	atlas_tex.region = r
 
-func setup(_inventory_slot: InventorySlot, _slot_text: String=""):
+func setup(_inventory_slot: InventorySlot, _slot_text: String = ""):
 	inventory_slot = _inventory_slot
 	slot_text = _slot_text
 
@@ -76,3 +84,10 @@ func _ready() -> void:
 
 	inventory_slot.item_changed.connect(_on_item_changed)
 	drop_finished.connect(_on_drop_finished)
+
+func _process(_delta: float) -> void:
+	var item = inventory_slot.item
+	var is_gear = not inventory_slot.empty() and item.type == Item.Type.Gear
+	durability_bar.visible = is_gear
+	if is_gear:
+		durability_bar.value = item.gear_durability / item.max_gear_durability * 100

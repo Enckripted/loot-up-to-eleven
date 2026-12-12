@@ -11,6 +11,12 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3qa3f"]
+bg_color = Color(0.60784316, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmqjw"]
+bg_color = Color(0, 0.60784316, 0, 1)
+
 [node name="InventorySlotUi" type="PanelContainer" unique_id=160273299]
 custom_minimum_size = Vector2(50, 50)
 offset_right = 40.0
@@ -32,8 +38,28 @@ mouse_filter = 1
 
 [node name="TextureRect" type="TextureRect" parent="DragContainer" unique_id=1467255473]
 z_index = 10
-z_as_relative = false
 layout_mode = 1
 offset_right = 50.0
 offset_bottom = 50.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="ProgressBar" type="ProgressBar" parent="DragContainer" unique_id=435359965]
+z_index = 20
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -7.5
+offset_right = 20.0
+offset_bottom = -2.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_3qa3f")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hmqjw")
+value = 25.0
+show_percentage = false
