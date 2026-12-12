@@ -1,0 +1,10 @@
+class_name SceneTravelButton
+extends Button
+
+@export var scene_path: String
+
+func _on_button_down():
+	get_tree().change_scene_to_file(scene_path)
+    
+func _ready() -> void:
+	button_down.connect(_on_button_down)

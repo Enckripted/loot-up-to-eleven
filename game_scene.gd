@@ -2,9 +2,15 @@ class_name GameScene
 extends Node
 
 @onready var inventory_ui = $InventoryUi as InventoryUi
+@onready var battle_menu = $MenuSelector/BattleMenu
 
 var player_inventory = Inventory.new(50)
 
+var dungeon: Dungeon
+
+func setup(_dungeon: Dungeon):
+	dungeon = _dungeon
+	
 func _ready() -> void:
 	player_inventory.add_item(ItemTable.copy_item_with_id("helmet_bronze"))
 	player_inventory.add_item(ItemTable.copy_item_with_id("chestplate_bronze"))
@@ -15,3 +21,4 @@ func _ready() -> void:
 	player_inventory.add_item(ItemTable.copy_item_with_id("small_hp_pot"))
 
 	inventory_ui.setup(player_inventory)
+	battle_menu.initialize(dungeon)

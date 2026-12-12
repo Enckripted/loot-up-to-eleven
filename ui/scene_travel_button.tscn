@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bh67kg13y5xsg"]
+
+[ext_resource type="Script" uid="uid://ctt1lyhbcrgtw" path="res://ui/scene_travel_button.gd" id="1_netfn"]
+
+[node name="SceneTravelButton" type="Button" unique_id=799439279]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Go to Scene"
+script = ExtResource("1_netfn")

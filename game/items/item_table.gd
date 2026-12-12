@@ -1,7 +1,6 @@
 extends Node
 
 func sword_behavior(hero: Hero, base_dmg: int, str_dmg: int, dmg_rng: int):
-	print("every time")
 	hero.chosen_attack = hero.attacks["slash"].copy()
 	hero.chosen_attack.set_damage_range(base_dmg, base_dmg+dmg_rng)
 	hero.dmg_per_str = str_dmg

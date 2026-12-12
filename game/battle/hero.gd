@@ -82,8 +82,8 @@ func _calc_stats():
 			continue
 
 		stats = stats.add(gear.stat_boost)
-		for custom_behavior in gear.custom_behavior:
-			custom_behavior.call(self)
+		for gear_behavior in gear.gear_behavior:
+			gear_behavior.call(self)
 
 	# STR gives extra damage
 	var dmg_rng = chosen_attack.max_damage - chosen_attack.min_damage

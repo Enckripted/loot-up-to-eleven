@@ -6,25 +6,22 @@ extends Control
 @onready var battle_entites_ui := $BattleEntities as BattleEntities
 @onready var selector_container := $SelectorContainer as VBoxContainer
 
+var dungeon: Dungeon
 var battle: Battle
 
-var nextHeroes: Array[Hero] = []
-var nextEnemies: Array[Enemy] = []
+var heroes: Array[Hero] = []
+
+var completed := false
 
 func add_gear_selector(hero: Hero):
 	var nscene = gear_selector_scene.instantiate() as HeroGearSelector
 	nscene.setup(hero)
 	selector_container.add_child(nscene)
 
-func gen_enemies() -> Array[Enemy]:
-	var test_enemy = EnemyTable.get_enemy_with_id("rat")
-	return [
-		Enemy.init_from_def(test_enemy),
-		Enemy.init_from_def(test_enemy),
-	]
-
 func start_battle():
-	for hero in nextHeroes:
+	var enemies := dungeon.generate_encounter()
+
+	for hero in heroes:
 		var taken := false
 		for selector in selector_container.get_children():
 			selector = selector as HeroGearSelector
@@ -34,31 +31,37 @@ func start_battle():
 		if not taken:
 			add_gear_selector(hero)
 
-	battle.start_new_battle(nextHeroes, nextEnemies)
+	battle.start_new_battle(heroes, enemies)
 
 func _on_heroes_won():
-	nextHeroes = battle.heroes
-	nextEnemies = gen_enemies()
+	dungeon.advance_level()
 
 func _on_enemies_won():
-	nextHeroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
-	nextEnemies = gen_enemies()
+	heroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
+	dungeon.reset()
 
 func _on_finished_battle_anim():
+	if not completed:
+		start_battle()
+
+func _on_dungeon_completed():
+	completed = true
+	print("completed dungeon")
+
+# this will be called last because it is in a lower node than the parent that is calling it
+func initialize(_dungeon: Dungeon):
+	dungeon = _dungeon
+	heroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
+	dungeon.completed.connect(_on_dungeon_completed)
 	start_battle()
 
 func _ready() -> void:
 	battle = Battle.new()
 	battle_entites_ui.setup(battle)
 
-	nextHeroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
-	nextEnemies = gen_enemies()
-	start_battle()
-
 	battle.heroes_won_battle.connect(_on_heroes_won)
 	battle.enemies_won_battle.connect(_on_enemies_won)
 	battle_entites_ui.finished_battle_anim.connect(_on_finished_battle_anim)
-
 
 func _process(delta: float) -> void:
 	battle.tick(delta)
@@ -67,6 +70,10 @@ func _process(delta: float) -> void:
 		return
 
 	var text = ""
+
+	if dungeon != null:
+		text += "Level: %d/%d\n\n" % [dungeon.current_level, dungeon.levels]
+
 	for hero in battle.heroes:
 		text += "%s - (%d/%d)\n" % [hero.name, hero.health, hero.max_health]
 		if hero.selected_attack:
