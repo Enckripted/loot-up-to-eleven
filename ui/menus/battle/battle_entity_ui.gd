@@ -8,7 +8,9 @@ extends Control
 @onready var progress_label := $ProgressBar/ProgressLabel as Label
 
 var ent: BattleEntity
+var flip: bool
 
+var atlas_tex := AtlasTexture.new()
 var death_anim_finished := false
 
 func _on_killed():
@@ -25,12 +27,19 @@ func death_anim():
 		t += delta
 	modulate.a = 1
 
-func setup(_ent: BattleEntity):
+func setup(_ent: BattleEntity, _flip: bool):
 	ent = _ent
+	flip = _flip
 
 func _ready() -> void:
 	assert(ent != null)
 	ent.killed.connect(_on_killed)
+
+	atlas_tex.atlas = ent.get_texture()
+	atlas_tex.region = ent.get_texture_region()
+	tex_rect.scale = ent.sprite_scale
+	tex_rect.texture = atlas_tex
+	tex_rect.flip_h = flip
 
 func _process(_delta: float) -> void:
 	progress_bar.value = ent.health as float / ent.max_health * 100

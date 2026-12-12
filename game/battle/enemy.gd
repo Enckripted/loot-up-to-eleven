@@ -10,6 +10,10 @@ func add_attack(attack: Attack, weight: float) -> Enemy:
 	_attacks.add_attack(attack, weight)
 	return self
 
+func set_no_item_weight(weight: float) -> Enemy:
+	_item_drops.add_item(null, weight)
+	return self
+
 func add_item_drop(item: Item, weight: float) -> Enemy:
 	_item_drops.add_item(item, weight)
 	return self
@@ -32,7 +36,9 @@ func roll_item_drops() -> Array[Item]:
 	var drops: Array[Item] = []
 	for i in range(_item_rolls):
 		#TODO: when we refactor items to use the same methodology as enemies change this back
-		drops.push_back(_item_drops.roll().copy())
+		var item := _item_drops.roll()
+		if item != null:
+			drops.push_back(item.copy())
 	return drops
 
 func take_turn(delta: float, heroes: Array[Hero]):
@@ -44,6 +50,12 @@ func take_turn(delta: float, heroes: Array[Hero]):
 ## so please dont modify them
 static func init_from_def(def: Enemy):
 	var enemy = Enemy.new(def.name, def.max_health)
+
+	#texture stuff
+	enemy._tex_path = def._tex_path
+	enemy._tex_region = def._tex_region
+	enemy.sprite_scale = def.sprite_scale
+
 	enemy._attacks = def._attacks
 	enemy._item_drops = def._item_drops
 	return enemy

@@ -17,13 +17,13 @@ var battle: Battle
 
 func add_hero(hero: Hero) -> BattleEntityUi:
 	var nscene = battle_entity_scene.instantiate() as BattleEntityUi
-	nscene.setup(hero)
+	nscene.setup(hero, false)
 	heroes_container.add_child(nscene)
 	return nscene
 
 func add_enemy(enemy: Enemy) -> BattleEntityUi:
 	var nscene = battle_entity_scene.instantiate() as BattleEntityUi
-	nscene.setup(enemy)
+	nscene.setup(enemy, true)
 	enemies_container.add_child(nscene)
 	return nscene
 

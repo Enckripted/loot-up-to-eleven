@@ -15,7 +15,7 @@ var max_health: int
 var selected_attack: Attack
 var time_casting: float
 
-var sprite_scale := Vector2(1, 1)
+var sprite_scale := Vector2(0.48, 0.48)
 
 var _tex_path: String
 var _tex_region: Rect2
@@ -38,15 +38,17 @@ func set_max_health(new: int):
 	health = min(health, max_health)
 
 ## we currently assume tex_path points to a CompressedTexture2D
-func set_texture(tex_path: String, region16: Vector2):
+func set_texture(tex_path: String, region16: Vector2) -> BattleEntity:
 	_tex_path = tex_path
-	_tex_region = Rect2(region16.x*16, region16.y*16, 16, 16)
+	_tex_region = Rect2(region16.x*(16 + 2) + 1, region16.y*(16 + 2) + 1, 16, 16)
+	return self
 
-func set_sprite_scale(scale: Vector2):
+func set_sprite_scale(scale: Vector2) -> BattleEntity:
 	sprite_scale = scale
+	return self
 
 func get_texture() -> CompressedTexture2D:
-	if _tex_path != null:
+	if _tex_path != "":
 		return load(_tex_path)
 	return load(DEFAULT_SPRITE_PATH)
 

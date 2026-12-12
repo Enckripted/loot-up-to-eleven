@@ -20,5 +20,12 @@ func _ready() -> void:
 	enemies = {
 		"test_enemy": Enemy.new("Test Enemy", 20)
 			.add_attack(enemy_attacks["slash"], 1)
-			.add_item_drop(ItemTable.items[0], 1)
+			.add_item_drop(ItemTable.get_item_with_id("ingot_bronze"), 1),
+
+		"rat": Enemy.new("Rat", 15)
+			.set_texture("res://images/vermin.png", Vector2(4, 0))
+			.set_sprite_scale(Vector2(1.5, 1.5))
+			.add_attack(enemy_attacks["bite"], 1)
+			.set_no_item_weight(3)
+			.add_item_drop(ItemTable.get_item_with_id("helmet_bronze"), 1),
 	}

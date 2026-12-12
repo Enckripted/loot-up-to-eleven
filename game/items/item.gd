@@ -39,7 +39,7 @@ static func str_of_gear_type(t: GearType) -> String:
 	else:
 		return "Unknown"
 
-@export var id: int
+@export var id: String
 @export var name: String
 @export var sheet_pos: Vector2
 @export var type: Type
@@ -90,10 +90,10 @@ func copy() -> Item:
 	item.stat_boost = stat_boost.copy()
 	return item
 
-static func create(_id:int, _name:String, _sheet_pos:Vector2, _type: Type) -> Item:
+static func create(_id:String, _name:String, _sheet_pos:Vector2, _type: Type) -> Item:
 	return Item.new(_id, _name, _sheet_pos, _type)
 
-func _init(_id:=0, _name:="", _sheet_pos:=Vector2.ZERO, _type:=Type.Material) -> void:
+func _init(_id:="", _name:="", _sheet_pos:=Vector2.ZERO, _type:=Type.Material) -> void:
 	id = _id
 	name = _name
 	sheet_pos = _sheet_pos
