@@ -31,9 +31,14 @@ func _ready() -> void:
 
 	name_label.text = hero.name
 	stats_label.text = build_stats_text()
+
 	var i = 0
 	for slot in hero.gear_slots:
 		var nslot = inventory_slot_scene.instantiate() as InventorySlotUi
 		nslot.setup(slot, dumb[i])
 		slot_container.add_child(nslot)
 		i += 1
+	for slot in hero.consumable_slots:
+		var nslot = inventory_slot_scene.instantiate() as InventorySlotUi
+		nslot.setup(slot, "C")
+		slot_container.add_child(nslot)

@@ -50,9 +50,13 @@ static func str_of_gear_type(t: GearType) -> String:
 @export var stat_boost: EntityStats
 @export var max_gear_durability: int
 
-var gear_durability: int
 var custom_desc: String
-var custom_behavior: Array[Callable] = []
+
+var gear_durability: int
+var gear_behavior: Array[Callable] = []
+
+var consumable_behavior: Array[Callable] = []
+var consumable_criteria: Callable
 
 ## crimes against humanity
 var is_shield := false
@@ -82,13 +86,28 @@ func set_custom_desc(_custom_desc: String) -> Item:
 	return self
 
 func set_shield_flag() -> Item:
+	assert(type == Type.Gear and gear_type == GearType.MainHand)
 	self.is_shield = true
 	return self
 
 ## All callables passed are expected to take a first parameter of Hero
 ## These will run before attack damage calculations, one at a time for gear
-func add_custom_behavior(_behavior: Callable) -> Item:
-	self.custom_behavior.append(_behavior)
+func add_gear_behavior(_behavior: Callable) -> Item:
+	assert(type == Type.Gear)
+	self.gear_behavior.append(_behavior)
+	return self
+
+## Callable that will be run when the item is consumed
+func add_consumable_beahvior(_behavior: Callable) -> Item:
+	assert(type == Type.Consumable)
+	self.consumable_behavior.append(_behavior)
+	return self
+
+## this is how the hero decides whether they should use a given consumable
+## should take a first parameter of Hero and return a bool
+func set_consume_criteria(_criteria: Callable) -> Item:
+	assert(type == Type.Consumable)
+	self.consumable_criteria = _criteria
 	return self
 
 func get_tooltip() -> String:
@@ -127,7 +146,16 @@ func roll_gear_attributes() -> Item:
 	gear_durability = randi_range(max(1, max_gear_durability / MIN_DURABILITY_ROLL_DIVISOR), max_gear_durability)
 	return self
 
-## copies custom_behavior by reference because that shouldnt be modified on one weapon
+func meets_consume_criteria(hero: Hero):
+	if consumable_criteria == null or consumable_criteria.call(hero):
+		return true
+	return false
+
+func consume(hero: Hero):
+	for behavior in consumable_behavior:
+		behavior.call(hero)
+
+## copies gear_behavior by reference because that shouldnt be modified on one weapon
 func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)
 	item.gear_type = gear_type
@@ -135,7 +163,11 @@ func copy() -> Item:
 	item.max_gear_durability = max_gear_durability
 	item.gear_durability = gear_durability
 	item.custom_desc = custom_desc
-	item.custom_behavior = custom_behavior
+
+	item.gear_behavior = gear_behavior
+	item.consumable_behavior = consumable_behavior
+	item.consumable_criteria = consumable_criteria
+
 	return item
 
 static func create(_id: String, _name: String, _sheet_pos: Vector2, _type: Type) -> Item:
