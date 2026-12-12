@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dap2p5dilp2as" path="res://images/icon.svg" id="1_tmh74"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
-bg_color = Color(1, 0.19607843, 0.19607843, 1)
+bg_color = Color(0.60784316, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ahog"]
-bg_color = Color(0.19607843, 1, 0.19607843, 1)
+bg_color = Color(0, 0.60784316, 0, 1)
 
 [node name="BattleEntityUi" type="Control" unique_id=1704196115]
 custom_minimum_size = Vector2(64, 90)

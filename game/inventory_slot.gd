@@ -30,7 +30,7 @@ func pop() -> Item:
 	return ret
 
 func swap(slot: InventorySlot) -> bool:
-	if not slot._verify(item) or not _verify(slot.item):
+	if not slot._verify(item) or (slot.item != null and not _verify(slot.item)):
 		return false
 	var it := pop()
 	add(slot.pop())

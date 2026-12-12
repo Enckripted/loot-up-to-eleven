@@ -19,9 +19,17 @@ theme_override_constants/margin_bottom = 5
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1209762888]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1472203445]
+[node name="HeroInfo" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1345140183]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeroName" type="Label" parent="MarginContainer/VBoxContainer/HeroInfo" unique_id=1472203445]
 layout_mode = 2
 text = "HeroName"
+
+[node name="HeroStats" type="Label" parent="MarginContainer/VBoxContainer/HeroInfo" unique_id=1752944998]
+layout_mode = 2
+text = "STR: 5 - DEX: 5 - CON: 5"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=327263775]
 layout_mode = 2

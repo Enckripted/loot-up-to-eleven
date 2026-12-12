@@ -41,7 +41,7 @@ func _on_heroes_won():
 	nextEnemies = gen_enemies()
 
 func _on_enemies_won():
-	nextHeroes = [Hero.new("TestHero", 50, [1,1,1])]
+	nextHeroes = [Hero.new("TestHero", 50, 5, EntityStats.new([1,1,1]))]
 	nextEnemies = gen_enemies()
 
 func _on_finished_battle_anim():
@@ -51,7 +51,7 @@ func _ready() -> void:
 	battle = Battle.new()
 	battle_entites_ui.setup(battle)
 
-	nextHeroes = [Hero.new("TestHero", 50, [1,1,1])]
+	nextHeroes = [Hero.new("TestHero", 50, 5, EntityStats.new([1,1,1]))]
 	nextEnemies = gen_enemies()
 	start_battle()
 

@@ -12,6 +12,8 @@ func get_enemy_with_id(id: String) -> Enemy:
 func _ready() -> void:
 	enemy_attacks = {
 		"slash": Attack.new("Slash", 1.2)
+			.set_damage_range(1, 2),
+		"bite": Attack.new("Bite", 1.5)
 			.set_damage_range(1, 2)
 	}
 

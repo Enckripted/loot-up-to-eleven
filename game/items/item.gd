@@ -71,7 +71,6 @@ func get_tooltip() -> String:
 	if type != Type.Gear:
 		return "\n".join(tooltip)
 
-	print(stat_boost)
 	#from here on out everything else is pretty much just for gear
 	tooltip.append("")
 	var stat_words: Array[String]
@@ -88,9 +87,7 @@ func get_tooltip() -> String:
 func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)
 	item.gear_type = gear_type
-	print("start ", stat_boost)
 	item.stat_boost = stat_boost.copy()
-	print("end", item.stat_boost)
 	return item
 
 static func create(_id:int, _name:String, _sheet_pos:Vector2, _type: Type) -> Item:
@@ -102,4 +99,3 @@ func _init(_id:=0, _name:="", _sheet_pos:=Vector2.ZERO, _type:=Type.Material) ->
 	sheet_pos = _sheet_pos
 	type = _type
 	stat_boost = EntityStats.new()
-	print(stat_boost.strength)

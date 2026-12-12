@@ -5,7 +5,7 @@ extends Node
 var _items_to_add_code: Array[Item] = [
 	Item.create(100, "Bronze Helmet", Vector2(6, 11), Item.Type.Gear)
 	.set_gear_type(Item.GearType.Helmet)
-	.set_stat_boost(EntityStats.create([1, 2, 1]))
+	.set_stat_boost(EntityStats.new([1, 2, 1]))
 ]
 
 var items: Dictionary[int, Item] = {}
@@ -24,3 +24,5 @@ func _ready() -> void:
 	for item in _items_to_add_code:
 		assert(item.id not in items)
 		items[item.id] = item
+	print(items[0].stat_boost)
+	print(items[100].stat_boost)

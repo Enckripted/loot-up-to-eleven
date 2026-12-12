@@ -12,6 +12,11 @@ func set_damage_range(min_dam: int, max_dam: int) -> Attack:
 	max_damage = max_dam
 	return self
 
+# we might need to change this outside of constructor (like in hero)
+func set_cast_time(time: float):
+	cast_time = time
+	return self
+
 func cast_on_entity(ent: BattleEntity):
 	var damage = randi_range(min_damage, max_damage)
 	ent.deal_damage(damage)

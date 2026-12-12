@@ -5,12 +5,13 @@ extends Resource
 @export var dexterity := 0
 @export var constitution := 0
 
-func copy() -> EntityStats:
-	return EntityStats.create([strength, dexterity, constitution])
+func add(other: EntityStats) -> EntityStats:
+	return EntityStats.new([strength+other.strength, dexterity+other.dexterity, constitution+other.constitution])
 
-static func create(stats: Array[int]) -> EntityStats:
-	var es = EntityStats.new()
-	es.strength = stats[0]
-	es.dexterity = stats[1]
-	es.constitution = stats[2]
-	return es
+func copy() -> EntityStats:
+	return EntityStats.new([strength, dexterity, constitution])
+
+func _init(stats: Array[int]=[0,0,0]):
+	strength = stats[0]
+	dexterity = stats[1]
+	constitution = stats[2]

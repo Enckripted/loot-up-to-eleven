@@ -6,12 +6,19 @@ signal healed_for(healed: int)
 signal killed
 signal cast_attack(attack: Attack)
 
+const DEFAULT_SPRITE_PATH := "res://images/icon.svg"
+
 var name: String
 var health: int
 var max_health: int
 
 var selected_attack: Attack
 var time_casting: float
+
+var sprite_scale := Vector2(1, 1)
+
+var _tex_path: String
+var _tex_region: Rect2
 
 func kill():
 	killed.emit()
@@ -25,6 +32,28 @@ func deal_damage(damage: int):
 	dealt_damage.emit(damage)
 	if health == 0:
 		kill()
+
+func set_max_health(new: int):
+	max_health = max(1, new)
+	health = min(health, max_health)
+
+## we currently assume tex_path points to a CompressedTexture2D
+func set_texture(tex_path: String, region16: Vector2):
+	_tex_path = tex_path
+	_tex_region = Rect2(region16.x*16, region16.y*16, 16, 16)
+
+func set_sprite_scale(scale: Vector2):
+	sprite_scale = scale
+
+func get_texture() -> CompressedTexture2D:
+	if _tex_path != null:
+		return load(_tex_path)
+	return load(DEFAULT_SPRITE_PATH)
+
+func get_texture_region() -> Rect2:
+	if _tex_region != null:
+		return _tex_region
+	return Rect2(Vector2.ZERO, get_texture().get_size())
 
 func start_attack_cast():
 	selected_attack = choose_attack()

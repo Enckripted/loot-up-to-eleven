@@ -3,13 +3,21 @@ extends PanelContainer
 
 @export var inventory_slot_scene: PackedScene
 
-@onready var name_label = $MarginContainer/VBoxContainer/Label
+@onready var name_label = $MarginContainer/VBoxContainer/HeroInfo/HeroName as Label
+@onready var stats_label = $MarginContainer/VBoxContainer/HeroInfo/HeroStats as Label
 @onready var slot_container = $MarginContainer/VBoxContainer/HBoxContainer
 
 var hero: Hero
 
 func _on_hero_killed():
 	queue_free()
+
+func _on_stats_changed():
+	stats_label.text = build_stats_text()
+
+func build_stats_text():
+	var stats = hero.stats
+	return "STR: %d - DEX: %d - CON: %d" % [stats.strength, stats.dexterity, stats.constitution]
 
 func setup(_hero: Hero):
 	hero = _hero
@@ -18,8 +26,10 @@ func _ready() -> void:
 	assert(hero != null)
 
 	hero.killed.connect(_on_hero_killed)
+	hero.stats_updated.connect(_on_stats_changed)
 
 	name_label.text = hero.name
+	stats_label.text = build_stats_text()
 	for slot in hero.gear_slots:
 		var nslot = inventory_slot_scene.instantiate() as InventorySlotUi
 		nslot.inventory_slot = slot
