@@ -48,6 +48,9 @@ static func str_of_gear_type(t: GearType) -> String:
 @export_group("Gear Stats")
 @export var gear_type: GearType
 @export var stat_boost: EntityStats
+@export var max_gear_durability: int
+
+var gear_durability: int
 
 ## just adds a positive sign to numbers that are >= 0
 func int_to_change_str(n: int):
@@ -83,6 +86,12 @@ func get_tooltip() -> String:
 	tooltip.append(" - ".join(stat_words))
 
 	return "\n".join(tooltip)
+
+func reduce_durability(am: int):
+	gear_durability = max(gear_durability-am, 0)
+
+func is_broken() -> bool:
+	return gear_durability == 0
 
 func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)

@@ -13,3 +13,6 @@ corner_radius_bottom_left = 5
 [node name="TrashSlotUi" unique_id=160273299 instance=ExtResource("1_tutwp")]
 theme_override_styles/panel = SubResource("StyleBoxFlat_ho40j")
 script = ExtResource("2_8eff7")
+
+[node name="Label" parent="." index="0" unique_id=1569755675]
+text = "Tr"

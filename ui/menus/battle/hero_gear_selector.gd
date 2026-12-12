@@ -8,6 +8,7 @@ extends PanelContainer
 @onready var slot_container = $MarginContainer/VBoxContainer/HBoxContainer
 
 var hero: Hero
+var dumb: Array[String] = ["He", "Ch", "Le", "Bo", "We"]
 
 func _on_hero_killed():
 	queue_free()
@@ -30,7 +31,9 @@ func _ready() -> void:
 
 	name_label.text = hero.name
 	stats_label.text = build_stats_text()
+	var i = 0
 	for slot in hero.gear_slots:
 		var nslot = inventory_slot_scene.instantiate() as InventorySlotUi
-		nslot.inventory_slot = slot
+		nslot.setup(slot, dumb[i])
 		slot_container.add_child(nslot)
+		i += 1
