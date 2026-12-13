@@ -1,23 +1,25 @@
 [gd_scene format=3 uid="uid://bcj6y5xe5sd52"]
 
 [ext_resource type="PackedScene" uid="uid://bh67kg13y5xsg" path="res://ui/scene_travel_button.tscn" id="1_t7e0r"]
+[ext_resource type="Texture2D" uid="uid://cnuo1l40gwb0r" path="res://images/loot_goblin.png" id="2_wk0pr"]
+[ext_resource type="Texture2D" uid="uid://4am8ahfgeye0" path="res://images/items_spritesheet.png" id="3_rmr83"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uxxo"]
+atlas = ExtResource("3_rmr83")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ei257"]
+atlas = ExtResource("3_rmr83")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8ri8"]
+atlas = ExtResource("3_rmr83")
+region = Rect2(224, 320, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(0.9647059, 0.72156864, 0.5372549, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=625114131]
-
-[node name="SceneTravelButton" parent="." unique_id=799439279 instance=ExtResource("1_t7e0r")]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = 34.5
-offset_right = 50.0
-offset_bottom = 65.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Play"
-scene_path = "res://ui/dungeon_selector/dungeon_selector_menu.tscn"
 
 [node name="Title" type="Label" parent="." unique_id=1162297072]
 anchors_preset = 8
@@ -31,6 +33,78 @@ offset_right = 48.0
 offset_bottom = -88.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 48
-text = "<game title>"
+theme_override_font_sizes/font_size = 64
+text = "Loot Goblin"
 horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1843721797]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.5
+offset_top = -68.5
+offset_right = 237.5
+offset_bottom = -48.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "a roleplaying game where you do everything but roleplay"
+horizontal_alignment = 1
+
+[node name="LootGoblin" type="Sprite2D" parent="." unique_id=1245318070]
+position = Vector2(187, 509)
+scale = Vector2(21, 21.126)
+texture = ExtResource("2_wk0pr")
+
+[node name="Menuitem1" type="Sprite2D" parent="." unique_id=49582873]
+position = Vector2(895.00006, 568)
+rotation = 0.24825887
+scale = Vector2(12, 12)
+texture = SubResource("AtlasTexture_8uxxo")
+
+[node name="Menuitem2" type="Sprite2D" parent="." unique_id=511179853]
+position = Vector2(1052, 572)
+scale = Vector2(12, 12)
+texture = SubResource("AtlasTexture_ei257")
+
+[node name="Menuitem3" type="Sprite2D" parent="." unique_id=1567819357]
+position = Vector2(984.99994, 472)
+rotation = -0.43146995
+scale = Vector2(12, 12)
+texture = SubResource("AtlasTexture_p8ri8")
+
+[node name="Panel" type="Panel" parent="." unique_id=1913412702]
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
+metadata/_edit_lock_ = true
+
+[node name="Control" type="Control" parent="." unique_id=1761916411]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SceneTravelButton" parent="Control" unique_id=799439279 instance=ExtResource("1_t7e0r")]
+z_index = 50
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 455.0
+offset_top = 321.0
+offset_right = 657.0
+offset_bottom = 388.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Play"
+scene_path = "res://ui/dungeon_selector/dungeon_selector_menu.tscn"

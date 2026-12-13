@@ -3,7 +3,7 @@ extends CanvasLayer
 @export var dungeon_selection_scene: PackedScene
 @export var game_scene: PackedScene
 
-@onready var dungeon_container = $VBoxContainer as VBoxContainer
+@onready var dungeon_container = $Panel/MarginContainer/GridContainer as GridContainer
 
 func _ready() -> void:
 	for dungeon_id in DungeonTable.dungeons:

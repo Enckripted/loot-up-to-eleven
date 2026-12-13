@@ -5,7 +5,8 @@ extends PanelContainer
 
 @onready var title_label = $VBoxContainer/Title as Label
 @onready var flavor_label = $VBoxContainer/Flavor as RichTextLabel
-@onready var play_button = $VBoxContainer/Play as Button
+@onready var reward_label = $VBoxContainer/Reward as Label
+@onready var play_button = $VBoxContainer/CenterContainer/Play as Button
 
 var dungeon: Dungeon
 var game_scene: PackedScene
@@ -21,5 +22,6 @@ func setup(_dungeon: Dungeon, _game_scene: PackedScene):
 
 func _ready() -> void:
 	title_label.text = dungeon.name
-	flavor_label.text = "[color=gray][i]\"%s\"[/i][/color]" % dungeon.flavor
+	flavor_label.text = "[color=black][i]\"%s\"[/i][/color]" % dungeon.flavor
+	reward_label.text = "Reward: %d gold" % [dungeon.gold_reward]
 	play_button.pressed.connect(_on_pressed)

@@ -34,15 +34,16 @@ func add_gear_selector(hero: Hero):
 
 func battle_transition_animation():
 	#wtf
-	await get_tree().create_timer(0).timeout
+	await get_tree().create_timer(0.5).timeout
 
 	var enemies := dungeon.generate_encounter()
 	battle.start_new_battle(heroes, enemies)
 	battle.pause_battle()
 
+	print(battle_entites_ui.heroes_container.offset_transform_position)
 	var base_position := battle_entites_ui.position
 	var base_torch_position := torches.position
-
+	
 	battle_entites_ui.position = base_position + Vector2(anim_distance, 0)
 	while battle_entites_ui.position.x > base_position.x:
 		await get_tree().process_frame

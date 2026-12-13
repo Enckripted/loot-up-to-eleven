@@ -4,11 +4,49 @@
 [ext_resource type="PackedScene" uid="uid://c2q8xj603vk4s" path="res://ui/dungeon_selector/dungeon_selection.tscn" id="2_tv5g4"]
 [ext_resource type="PackedScene" uid="uid://8f33kdkkpjb1" path="res://game_scene.tscn" id="3_fwp8m"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(0.6772254, 0.472265, 0.26433954, 1)
+
 [node name="DungeonSelectorMenu" type="CanvasLayer" unique_id=1321570869]
 script = ExtResource("1_vigbl")
 dungeon_selection_scene = ExtResource("2_tv5g4")
 game_scene = ExtResource("3_fwp8m")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=914677819]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Panel" type="Panel" parent="." unique_id=1986236842]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
+
+[node name="GoldLabel" type="Label" parent="Panel" unique_id=1174197089]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1152.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Gold: 0"
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=451820088]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="GridContainer" type="GridContainer" parent="Panel/MarginContainer" unique_id=443233614]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/h_separation = 160
+theme_override_constants/v_separation = 80
+columns = 3
