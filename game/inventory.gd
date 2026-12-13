@@ -1,4 +1,7 @@
 class_name Inventory
+extends RefCounted
+
+signal changed
 
 var slots: Array[InventorySlot]
 var size := 0
@@ -6,7 +9,16 @@ var size := 0
 func _init(_size: int) -> void:
 	size = _size
 	for i in range(size):
-		slots.push_back(InventorySlot.new())
+		var slot = InventorySlot.new()
+		slot.item_changed.connect(changed.emit)
+		slots.push_back(slot)
+
+func empty_slots() -> int:
+	var cnt := 0
+	for i in range(size):
+		if slots[i].empty():
+			cnt += 1
+	return cnt
 
 func add_item(item: Item) -> bool:
 	#maybe make more efficient later

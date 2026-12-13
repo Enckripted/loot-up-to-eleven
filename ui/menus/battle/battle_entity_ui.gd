@@ -53,4 +53,3 @@ func _process(_delta: float) -> void:
 
 	health_bar.value = ent.health as float / ent.max_health * 100
 	progress_label.text = "%s/%s" % [str(ent.health), str(ent.max_health)]
-

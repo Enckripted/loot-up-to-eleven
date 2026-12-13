@@ -19,6 +19,7 @@ config/icon="res://images/icon.svg"
 
 ItemTable="*uid://drc7t7d6omjxq"
 EnemyTable="*uid://db6hojkpjnm51"
+DungeonTable="*uid://o8gdnrbpcdma"
 
 [display]
 
