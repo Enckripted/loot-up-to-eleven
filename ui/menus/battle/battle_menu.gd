@@ -7,6 +7,7 @@ extends Menu
 @onready var battle_label := $CenterContainer/BattleLabel as Label
 @onready var battle_entites_ui := $BattleEntities as BattleEntities
 @onready var selector_container := $SelectorContainer as VBoxContainer
+@onready var torches := $Torches as Control
 
 var dungeon: Dungeon
 var battle: Battle
@@ -33,13 +34,18 @@ func battle_transition_animation():
 	battle.pause_battle()
 
 	var base_position := battle_entites_ui.position
+	var base_torch_position := torches.position
+
 	battle_entites_ui.position = base_position + Vector2(anim_distance, 0)
 	while battle_entites_ui.position.x > base_position.x:
 		await get_tree().process_frame
 		var delta = get_process_delta_time()
 		battle_entites_ui.position += Vector2(-anim_move_speed*delta, 0)
+		torches.position += Vector2(-anim_move_speed*delta, 0)
 		battle_entites_ui.set_hero_offset(Vector2(-battle_entites_ui.position+base_position))
+
 	battle_entites_ui.position = base_position
+	torches.position = base_torch_position
 
 func start_battle():
 	for hero in heroes:

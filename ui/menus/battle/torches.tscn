@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b8v683t0jktxq"]
+
+[ext_resource type="Texture2D" uid="uid://bchp0nelhdn36" path="res://images/atlas_textures/torch.tres" id="1_fn5wg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(0.8509804, 0.8235294, 0.31764707, 0.28235295)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 10
+
+[node name="Torches" type="Control" unique_id=865980549]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 16.0
+scale = Vector2(2, 2)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=43896255]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 16.0
+theme_override_constants/separation = 109
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1261142312]
+layout_mode = 2
+texture = ExtResource("1_fn5wg")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/TextureRect" unique_id=1907447234]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=1242708022]
+layout_mode = 2
+texture = ExtResource("1_fn5wg")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/TextureRect2" unique_id=1174093525]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=1489298546]
+layout_mode = 2
+texture = ExtResource("1_fn5wg")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/TextureRect3" unique_id=1790488316]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=1065418630]
+layout_mode = 2
+texture = ExtResource("1_fn5wg")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/TextureRect4" unique_id=1011064318]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")

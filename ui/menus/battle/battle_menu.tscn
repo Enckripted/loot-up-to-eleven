@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mjsyj060bxvl" path="res://ui/menus/battle/battle_menu.gd" id="1_hfpu7"]
 [ext_resource type="PackedScene" uid="uid://b8ndxvsy8ps5s" path="res://ui/menus/battle/battle_entities.tscn" id="2_wpbjv"]
 [ext_resource type="PackedScene" uid="uid://bjt0qj5qr37d7" path="res://ui/menus/battle/hero_gear_selector.tscn" id="3_od8og"]
+[ext_resource type="PackedScene" uid="uid://b8v683t0jktxq" path="res://ui/menus/battle/torches.tscn" id="3_qgiq1"]
 
 [node name="BattleMenu" type="Control" unique_id=1278068407]
 custom_minimum_size = Vector2(0, 618)
@@ -16,8 +17,22 @@ pivot_offset_ratio = Vector2(1, 0)
 size_flags_vertical = 3
 script = ExtResource("1_hfpu7")
 gear_selector_scene = ExtResource("3_od8og")
-anim_distance = 150
+anim_distance = 250
 anim_move_speed = 100
+
+[node name="Torches" parent="." unique_id=865980549 instance=ExtResource("3_qgiq1")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -8.0
+offset_right = -139.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="BattleEntities" parent="." unique_id=528301683 instance=ExtResource("2_wpbjv")]
 layout_mode = 1
