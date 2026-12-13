@@ -1,6 +1,7 @@
 class_name GameScene
 extends Node
 
+@onready var background := $Background as TileMapLayer
 @onready var inventory_ui := $InventoryUi as InventoryUi
 @onready var menu_selector := $MenuSelector as MenuSelector
 
@@ -19,7 +20,7 @@ func setup(_dungeon: Dungeon, _back_scene_path):
 	
 func _ready() -> void:
 	if dungeon == null: # no setup has been done we are in debug mode
-		dungeon = DungeonTable.dungeons["test_dungeon"]
+		dungeon = DungeonTable.dungeons["abandoned_catacombs"]
 		back_scene_path = "res://ui/main_menu.tscn"
 		player_inventory.add_item(ItemTable.copy_item_with_id("helmet_bronze"))
 		player_inventory.add_item(ItemTable.copy_item_with_id("chestplate_bronze"))
@@ -32,6 +33,8 @@ func _ready() -> void:
 		player_inventory.add_item(ItemTable.copy_item_with_id("small_hp_pot"))
 		player_inventory.add_item(ItemTable.copy_item_with_id("bat_wing"))
 		player_inventory.add_item(ItemTable.copy_item_with_id("rat_tail"))
+
+	background.modulate = dungeon.color
 	
 	brewers.append(BrewingMachine.new())
 	melters.append(MelterMachine.new())

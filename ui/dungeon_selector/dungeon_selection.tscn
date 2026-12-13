@@ -2,27 +2,83 @@
 
 [ext_resource type="Script" uid="uid://c8sa2fbc4bjg2" path="res://ui/dungeon_selector/dungeon_selection.gd" id="1_ryh0y"]
 
-[node name="DungeonSelection" type="PanelContainer" unique_id=688594402]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(0.6772254, 0.472265, 0.26433954, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4mfu"]
+bg_color = Color(0.9633271, 0.7218304, 0.53906816, 1)
+
+[node name="DungeonSelection" type="Panel" unique_id=1986236842]
 custom_minimum_size = Vector2(400, 0)
-offset_right = 400.0
-offset_bottom = 80.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")
 script = ExtResource("1_ryh0y")
 dungeon_selection_menu_path = "res://ui/dungeon_selector/dungeon_selector_menu.tscn"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1289432784]
+[node name="Label" type="Label" parent="." unique_id=1174197089]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1152.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Gold: 0"
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=451820088]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="GridContainer" parent="MarginContainer" unique_id=443233614]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/h_separation = 160
+theme_override_constants/v_separation = 80
+columns = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=2048212052]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w4mfu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1950104910]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 
-[node name="Title" type="Label" parent="VBoxContainer" unique_id=221206425]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=221206425]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
-text = "TestDungeon"
+text = "Abandoned Catacombs"
 
-[node name="Flavor" type="RichTextLabel" parent="VBoxContainer" unique_id=2127694718]
+[node name="Flavor" type="RichTextLabel" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=2127694718]
 layout_mode = 2
 bbcode_enabled = true
-text = "[color=gray][i]\"this is where some flavor text about every implemented dungeon will go\"[/i][/color]"
+text = "[color=black][i]\"Searching for moderately experienced loot goblins to aid in clearing out raider camps near the Beltaford river. Must be able to stomach murder of own species.\"[/i][/color]"
 fit_content = true
 
-[node name="Play" type="Button" parent="VBoxContainer" unique_id=1447718635]
+[node name="Reward" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1535794561]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Reward: 100 gold"
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=311367929]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/CenterContainer" unique_id=1447718635]
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
 text = "Go Here"

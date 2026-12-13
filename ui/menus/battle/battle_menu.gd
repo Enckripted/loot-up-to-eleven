@@ -20,6 +20,13 @@ var finished := false
 func go_back():
 	get_tree().change_scene_to_file(back_scene_path)
 
+func get_hero() -> Hero:
+	var hero := Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))\
+		.set_texture("res://images/humanoid2.png", Vector2(4, 0))\
+		.set_sprite_scale(Vector2(1.5, 1.5))
+	return hero
+		
+
 func add_gear_selector(hero: Hero):
 	var nscene = gear_selector_scene.instantiate() as HeroGearSelector
 	nscene.setup(hero)
@@ -57,8 +64,6 @@ func start_battle():
 				break
 		if not taken:
 			add_gear_selector(hero)
-
-	
 	begin_battle_animation()
 
 func begin_battle_animation():
@@ -69,7 +74,7 @@ func _on_heroes_won():
 	dungeon.advance_level()
 
 func _on_enemies_won():
-	heroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
+	heroes = [get_hero()]
 	finished = true
 	dungeon.reset()
 	go_back()
@@ -89,9 +94,8 @@ func initialize(_game_scene: GameScene):
 	dungeon = _game_scene.dungeon
 	back_scene_path = _game_scene.back_scene_path
 
-	heroes = [Hero.new("TestHero", 99999, 5, EntityStats.new([0,0,0]))]
+	heroes = [get_hero()]
 	dungeon.completed.connect(_on_dungeon_completed)
-	
 
 func _ready() -> void:
 	battle = Battle.new()
