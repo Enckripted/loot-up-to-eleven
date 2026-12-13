@@ -24,9 +24,12 @@ var gear_slots: Array[InventorySlot]
 var consumable_slots: Array[InventorySlot]
 
 var attacks: Dictionary[String, Attack] = {
-	"punch": Attack.new("Punch", 1.0),
-	"slash": Attack.new("Slash", 1.5),
+	"punch": Attack.new("Punch", 1.0)
+		.set_sfx(load("res://audio/punch.mp3")),
+	"slash": Attack.new("Slash", 1.5)
+		.set_sfx(load("res://audio/slash.mp3")),
 	"bash": Attack.new("Bash", 2.0)
+		.set_sfx(load("res://audio/bash.mp3")),
 }
 var chosen_attack: Attack
 

@@ -8,6 +8,7 @@ extends Control
 @onready var attack_label := $AttackLabel as Label
 @onready var health_bar := $HealthBar as ProgressBar
 @onready var progress_label := $HealthBar/ProgressLabel as Label
+@onready var audio_stream_player := $AudioStreamPlayer as AudioStreamPlayer
 
 var ent: BattleEntity
 var flip: bool
@@ -16,9 +17,15 @@ var atlas_tex := AtlasTexture.new()
 var death_anim_finished := false
 
 func _on_killed():
+	if ent.death_audio_stream != null:
+		audio_stream_player.stream = ent.death_audio_stream
+		audio_stream_player.play()
 	death_anim()
-	await death_anim()
-	queue_free()
+
+func _on_cast_attack(attack: Attack):
+	if attack.audio_stream != null:
+		audio_stream_player.stream = attack.audio_stream
+		audio_stream_player.play()
 
 func death_anim():
 	var t := 0.0
@@ -27,7 +34,7 @@ func death_anim():
 		await get_tree().process_frame
 		var delta := get_process_delta_time()
 		t += delta
-	modulate.a = 1
+	modulate.a = 0
 
 func setup(_ent: BattleEntity, _flip: bool):
 	ent = _ent
@@ -36,6 +43,7 @@ func setup(_ent: BattleEntity, _flip: bool):
 func _ready() -> void:
 	assert(ent != null)
 	ent.killed.connect(_on_killed)
+	ent.cast_attack.connect(_on_cast_attack)
 
 	atlas_tex.atlas = ent.get_texture()
 	atlas_tex.region = ent.get_texture_region()

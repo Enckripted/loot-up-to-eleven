@@ -76,5 +76,4 @@ theme_override_font_sizes/font_size = 12
 text = "Slash"
 horizontal_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=966614779]
-bus = &"SFX"
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2079113553]

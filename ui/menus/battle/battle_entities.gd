@@ -79,13 +79,17 @@ func _on_enemy_died(enemy: Enemy):
 
 #for both of these functions: we want to send the signal once all dead bodies have cleared
 func _on_heroes_won():
-	while enemies_container.get_child_count() > 0:
-		await enemies_container.child_order_changed
+	await get_tree().create_timer(1).timeout
+	for enemy in enemies_container.get_children():
+		enemy.queue_free()
 	finished_battle_anim.emit()
 
 func _on_enemies_won():
-	while heroes_container.get_child_count() > 0:
-		await heroes_container.child_order_changed
+	await get_tree().create_timer(1).timeout
+	for hero in heroes_container.get_children():
+		hero.queue_free()
+	for enemy in enemies_container.get_children():
+		enemy.queue_free()
 	finished_battle_anim.emit()
 
 func setup(_battle: Battle):

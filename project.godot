@@ -15,6 +15,10 @@ run/main_scene="uid://8f33kdkkpjb1"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://images/icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bp7br5caw3ism"
+
 [autoload]
 
 ItemTable="*uid://drc7t7d6omjxq"

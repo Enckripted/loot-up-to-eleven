@@ -19,6 +19,7 @@ var sprite_scale := Vector2(0.48, 0.48)
 
 var _tex_path: String
 var _tex_region: Rect2
+var death_audio_stream: AudioStream
 
 func kill():
 	killed.emit()
@@ -58,6 +59,10 @@ func get_texture_region() -> Rect2:
 	if _tex_region != null:
 		return _tex_region
 	return Rect2(Vector2.ZERO, get_texture().get_size())
+
+func set_death_sfx(_death_audio_stream: AudioStream) -> Enemy:
+	death_audio_stream = _death_audio_stream
+	return self
 
 func start_attack_cast():
 	selected_attack = choose_attack()

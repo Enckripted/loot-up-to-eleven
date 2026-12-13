@@ -59,6 +59,7 @@ static func init_from_def(def: Enemy):
 	#texture stuff
 	enemy._tex_path = def._tex_path
 	enemy._tex_region = def._tex_region
+	enemy.death_audio_stream = def.death_audio_stream
 	enemy.sprite_scale = def.sprite_scale
 
 	enemy._attacks = def._attacks
