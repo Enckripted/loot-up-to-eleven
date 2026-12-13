@@ -8,7 +8,7 @@ extends Control
 var inventory: Inventory
 
 #not done through a ready function because order is child first
-func setup(_inventory: Inventory):
+func initalize(_inventory: Inventory):
 	inventory = _inventory
 
 	for i in range(inventory.size):

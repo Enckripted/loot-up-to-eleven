@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://p2m5ctpvcnu8"]
+
+[ext_resource type="Script" uid="uid://dogr7iu2oxyuf" path="res://ui/menus/menu_selector.gd" id="1_uhn1v"]
+[ext_resource type="PackedScene" uid="uid://dofrd0g8m70wo" path="res://ui/menus/menu_tab.tscn" id="2_uhn1v"]
+[ext_resource type="PackedScene" uid="uid://boe0pcsnvl4my" path="res://ui/menus/battle/battle_menu.tscn" id="3_2bqgs"]
+[ext_resource type="PackedScene" uid="uid://dyn3q70u7dexu" path="res://ui/menus/crafting/crafting_menu.tscn" id="4_jfxnq"]
+[ext_resource type="PackedScene" uid="uid://rodgkeemwkbo" path="res://ui/menus/forging/forging_menu.tscn" id="5_25it0"]
+
+[node name="MenuSelector" type="Control" unique_id=367808885]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("1_uhn1v")
+menu_tab_scene = ExtResource("2_uhn1v")
+menu_names = Array[String](["Battle", "Crafting", "Metalworking"])
+menu_scenes = Array[PackedScene]([ExtResource("3_2bqgs"), ExtResource("4_jfxnq"), ExtResource("5_25it0")])
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=758314261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1257415660]
+layout_mode = 2
+
+[node name="MenuTabs" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1856644777]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2

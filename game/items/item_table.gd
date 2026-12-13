@@ -24,21 +24,25 @@ var _items_to_add_code: Array[Item] = [
 	Item.create("helmet_bronze", "Bronze Helmet", Vector2(6, 11), Item.Type.Gear)
 	.set_max_durability(20)
 	.set_gear_type(Item.GearType.Helmet)
+	.set_material_type(Item.ItemMaterial.Bronze)
 	.set_stat_boost(EntityStats.new([1, -1, 1])),
 
 	Item.create("chestplate_bronze", "Bronze Chestplate", Vector2(0, 0), Item.Type.Gear)
 	.set_max_durability(20)
 	.set_gear_type(Item.GearType.Chestplate)
+	.set_material_type(Item.ItemMaterial.Bronze)
 	.set_stat_boost(EntityStats.new([1, -1, 1])),
 
 	Item.create("boots_bronze", "Bronze Boots", Vector2(15, 3), Item.Type.Gear)
 	.set_max_durability(20)
 	.set_gear_type(Item.GearType.Boots)
+	.set_material_type(Item.ItemMaterial.Bronze)
 	.set_stat_boost(EntityStats.new([1, -1, 1])),
 
 	Item.create("sword_bronze", "Bronze Longsword", Vector2(14, 20), Item.Type.Gear)
 	.set_max_durability(25)
 	.set_gear_type(Item.GearType.MainHand)
+	.set_material_type(Item.ItemMaterial.Bronze)
 	.set_stat_boost(EntityStats.new([1,0,0]))
 	.set_custom_desc("Hit for 5+3STR + d6 damage every 1.5-0.05DEX seconds")
 	.add_gear_behavior(sword_behavior.bind(5, 3, 6)),
@@ -46,6 +50,7 @@ var _items_to_add_code: Array[Item] = [
 	Item.create("shield_bronze", "Bronze Shield", Vector2(14, 17), Item.Type.Gear)
 	.set_max_durability(20)
 	.set_gear_type(Item.GearType.MainHand)
+	.set_material_type(Item.ItemMaterial.Bronze)
 	.set_shield_flag()
 	.set_stat_boost(EntityStats.new([0,-5,0]))
 	.set_custom_desc("Hit for STR damage every 2-0.05DEX seconds, reduce incoming damage by 10")

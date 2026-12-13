@@ -19,6 +19,11 @@ enum GearType {
 	MainHand = 3,
 }
 
+enum ItemMaterial{
+	None=0,
+	Bronze,
+}
+
 static func str_of_type(t: Type) -> String:
 	if t == Type.Material:
 		return "Material"
@@ -43,6 +48,8 @@ static func str_of_gear_type(t: GearType) -> String:
 @export var name: String
 @export var sheet_pos: Vector2
 @export var type: Type
+@export var is_ingot := false
+@export var item_material: ItemMaterial
 
 ## Only needed if this is of type Gear
 @export_group("Gear Stats")
@@ -53,6 +60,7 @@ static func str_of_gear_type(t: GearType) -> String:
 var custom_desc: String
 
 var gear_durability: int
+
 var gear_behavior: Array[Callable] = []
 
 var consumable_behavior: Array[Callable] = []
@@ -88,6 +96,16 @@ func set_custom_desc(_custom_desc: String) -> Item:
 func set_shield_flag() -> Item:
 	assert(type == Type.Gear and gear_type == GearType.MainHand)
 	self.is_shield = true
+	return self
+
+func set_ingot_flag() -> Item:
+	assert(type == Type.Material)
+	self.is_ingot = true
+	return self
+
+func set_material_type(mat: ItemMaterial) -> Item:
+	assert(type == Type.Gear)
+	self.item_material = mat
 	return self
 
 ## All callables passed are expected to take a first parameter of Hero
@@ -159,14 +177,19 @@ func consume(hero: Hero):
 func copy() -> Item:
 	var item := Item.new(id, name, sheet_pos, type)
 	item.gear_type = gear_type
+	item.item_material = item_material
 	item.stat_boost = stat_boost.copy()
+
 	item.max_gear_durability = max_gear_durability
 	item.gear_durability = gear_durability
+	
 	item.custom_desc = custom_desc
-
 	item.gear_behavior = gear_behavior
 	item.consumable_behavior = consumable_behavior
 	item.consumable_criteria = consumable_criteria
+
+	item.is_shield = is_shield
+	item.is_ingot = is_ingot
 
 	return item
 

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bebl5l7bxcbui"]
+
+[ext_resource type="Script" uid="uid://bbil8hjhcvu0v" path="res://ui/machines/melter_machine_ui.gd" id="1_pmygl"]
+[ext_resource type="PackedScene" uid="uid://bf3ylsajaxtts" path="res://ui/inventory/inventory_slot_ui.tscn" id="2_qqimh"]
+
+[node name="MelterMachineUi" type="Panel" unique_id=1901391963]
+custom_minimum_size = Vector2(500, 100)
+offset_right = 500.0
+offset_bottom = 100.0
+script = ExtResource("1_pmygl")
+inventory_slot_ui = ExtResource("2_qqimh")
+
+[node name="Label" type="Label" parent="." unique_id=310489392]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 66.0
+offset_bottom = 33.0
+text = "Melter"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1218306187]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 50.0
+offset_bottom = 80.0
+
+[node name="Inputs" type="HBoxContainer" parent="HBoxContainer" unique_id=1086245854]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=363092107]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/MarginContainer" unique_id=1547590232]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/MarginContainer" unique_id=342003663]
+layout_mode = 2
+
+[node name="RecipeProgressBar" type="ProgressBar" parent="HBoxContainer/MarginContainer/Control" unique_id=972005785]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = -5.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 50.0
+show_percentage = false
+
+[node name="Outputs" type="HBoxContainer" parent="HBoxContainer" unique_id=1048160578]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2

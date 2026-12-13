@@ -17,7 +17,6 @@ func inputs_that_contain_materials(recipe: Recipe) -> Array[Item]:
 				used.append(slot.item)
 	return used
 
-
 func scan_recipe_and_start() -> Recipe:
 	for recipe in recipes:
 		var valid = inputs_that_contain_materials(recipe)
@@ -27,3 +26,6 @@ func scan_recipe_and_start() -> Recipe:
 	
 func on_tick():
 	pass
+
+func _init() -> void:
+	super(3, 1)

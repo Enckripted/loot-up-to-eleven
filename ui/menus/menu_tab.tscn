@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dofrd0g8m70wo"]
+
+[ext_resource type="Script" uid="uid://c47h7vvmnimih" path="res://ui/menus/menu_tab.gd" id="1_dp7tc"]
+
+[node name="MenuTab" type="Control" unique_id=1022367085]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 30.0
+script = ExtResource("1_dp7tc")
+
+[node name="Button" type="Button" parent="." unique_id=371968733]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Menu Name"

@@ -1,4 +1,4 @@
-extends Control
+extends Menu
 
 @export var gear_selector_scene: PackedScene
 
@@ -56,13 +56,13 @@ func _on_dungeon_completed():
 	go_back()
 
 # this will be called last because it is in a lower node than the parent that is calling it
-func initialize(_dungeon: Dungeon, _back_scene_path):
-	dungeon = _dungeon
-	back_scene_path = _back_scene_path
+func initialize(_game_scene: GameScene):
+	dungeon = _game_scene.dungeon
+	back_scene_path = _game_scene.back_scene_path
 
-	heroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
+	heroes = [Hero.new("TestHero", 99999, 5, EntityStats.new([0,0,0]))]
 	dungeon.completed.connect(_on_dungeon_completed)
-	start_battle()
+	
 
 func _ready() -> void:
 	battle = Battle.new()
@@ -71,6 +71,8 @@ func _ready() -> void:
 	battle.heroes_won_battle.connect(_on_heroes_won)
 	battle.enemies_won_battle.connect(_on_enemies_won)
 	battle_entites_ui.finished_battle_anim.connect(_on_finished_battle_anim)
+
+	start_battle()
 
 func _process(delta: float) -> void:
 	battle.tick(delta)

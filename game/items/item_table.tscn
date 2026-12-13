@@ -13,6 +13,8 @@ script = ExtResource("2_16uhn")
 id = "ingot_bronze"
 name = "Bronze Ingot"
 sheet_pos = Vector2(0, 12)
+is_ingot = true
+item_material = 1
 stat_boost = SubResource("Resource_bn5ri")
 metadata/_custom_type_script = "uid://ch2qi0fpwnhy6"
 
