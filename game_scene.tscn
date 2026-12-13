@@ -1,12 +1,25 @@
 [gd_scene format=3 uid="uid://8f33kdkkpjb1"]
 
 [ext_resource type="Script" uid="uid://q0uguxrysr0r" path="res://game_scene.gd" id="1_mlf6e"]
+[ext_resource type="PackedScene" uid="uid://7xg0y2peet2" path="res://ui/background.tscn" id="2_mixcd"]
 [ext_resource type="PackedScene" uid="uid://b0ad806jnlvlu" path="res://ui/inventory/inventory_ui.tscn" id="2_v1wow"]
 [ext_resource type="PackedScene" uid="uid://p2m5ctpvcnu8" path="res://ui/menus/menu_selector.tscn" id="3_mixcd"]
 
 [node name="GameScene" type="Node" unique_id=1088191696]
 script = ExtResource("1_mlf6e")
 
+[node name="TileMapLayer" parent="." unique_id=494711132 instance=ExtResource("2_mixcd")]
+z_index = -100
+
 [node name="InventoryUi" parent="." unique_id=1401834804 instance=ExtResource("2_v1wow")]
 
 [node name="MenuSelector" parent="." unique_id=367808885 instance=ExtResource("3_mixcd")]
+z_index = -1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -722.0
+offset_top = -324.0
+offset_bottom = 324.0
+grow_horizontal = 0

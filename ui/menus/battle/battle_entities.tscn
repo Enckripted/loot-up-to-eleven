@@ -16,6 +16,7 @@ damage_num_offset = Vector2(-25, -10)
 [node name="Heroes" type="HBoxContainer" parent="." unique_id=1242678605]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+offset_transform_enabled = true
 
 [node name="Enemies" type="HBoxContainer" parent="." unique_id=732228542]
 custom_minimum_size = Vector2(200, 20)

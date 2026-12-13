@@ -16,6 +16,8 @@ pivot_offset_ratio = Vector2(1, 0)
 size_flags_vertical = 3
 script = ExtResource("1_hfpu7")
 gear_selector_scene = ExtResource("3_od8og")
+anim_distance = 150
+anim_move_speed = 100
 
 [node name="BattleEntities" parent="." unique_id=528301683 instance=ExtResource("2_wpbjv")]
 layout_mode = 1

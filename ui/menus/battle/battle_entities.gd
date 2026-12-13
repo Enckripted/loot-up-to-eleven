@@ -27,30 +27,14 @@ func add_enemy(enemy: Enemy) -> BattleEntityUi:
 	enemies_container.add_child(nscene)
 	return nscene
 
+func set_hero_offset(off: Vector2):
+	heroes_container.offset_transform_position = off
+
 func _on_starting_battle():
 	#why do big code when small code do job
 	for scene in heroes_container.get_children() + enemies_container.get_children():
 		scene.queue_free()
 	
-	"""
-	var all: Array[BattleEntityUi] = []
-	#do we need to cast these?
-	all.append_array(heroes_container.get_children())
-	all.append_array(enemies_container.get_children())
-	for ent_scene in all:
-		ent_scene = ent_scene as BattleEntityUi
-		var found := false
-		for hero in battle.heroes:
-			if hero == ent_scene.ent:
-				found = true
-				break
-		for enemy in battle.enemies:
-			if found or enemy == ent_scene.ent:
-				found = true
-				break
-		if not found:
-			ent_scene.queue_free()
-	"""
 	for hero in battle.heroes:
 		var ui_obj := add_hero(hero)
 

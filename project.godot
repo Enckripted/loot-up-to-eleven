@@ -29,6 +29,7 @@ window/stretch/aspect="expand"
 [gui]
 
 timers/tooltip_delay_sec=0.2
+theme/custom_font="uid://bxkpjmwyo6quo"
 
 [physics]
 

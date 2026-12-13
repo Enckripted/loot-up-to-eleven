@@ -4,16 +4,31 @@
 [ext_resource type="PackedScene" uid="uid://bf3ylsajaxtts" path="res://ui/inventory/inventory_slot_ui.tscn" id="2_jm3eq"]
 [ext_resource type="PackedScene" uid="uid://dw088ixmin1it" path="res://ui/inventory/trash_slot_ui.tscn" id="3_8a20s"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4mfu"]
+bg_color = Color(0.6457583, 0.59849876, 0.45950484, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ty0te"]
+bg_color = Color(0.335682, 0.15721929, 0, 1)
+
 [node name="InventoryUi" type="Control" unique_id=1401834804]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -752.0
+offset_right = -732.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7v2e4")
 inventory_slot_scene = ExtResource("2_jm3eq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=108665822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w4mfu")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1445221831]
 layout_mode = 1
@@ -22,10 +37,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1376553469]
 layout_mode = 2
@@ -54,3 +69,14 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 10
 columns = 7
+
+[node name="Panel" type="Panel" parent="." unique_id=1659264063]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ty0te")

@@ -41,6 +41,12 @@ func start_new_battle(_heroes: Array[Hero], _enemies: Array[Enemy]):
 	battle_ongoing = true
 	starting_battle.emit()
 
+func pause_battle():
+	battle_ongoing = false
+
+func unpause_battle():
+	battle_ongoing = true
+
 func try_end_battle():
 	var ended := false
 	if heroes.size() == 0:
