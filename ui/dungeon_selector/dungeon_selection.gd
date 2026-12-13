@@ -1,6 +1,8 @@
 class_name DungeonSelection
 extends PanelContainer
 
+@export var dungeon_selection_menu_path: String
+
 @onready var title_label = $VBoxContainer/Title as Label
 @onready var flavor_label = $VBoxContainer/Flavor as RichTextLabel
 @onready var play_button = $VBoxContainer/Play as Button
@@ -10,7 +12,7 @@ var game_scene: PackedScene
 
 func _on_pressed():
 	var scene = game_scene.instantiate() as GameScene
-	scene.setup(dungeon)
+	scene.setup(dungeon, dungeon_selection_menu_path)
 	get_tree().change_scene_to_node(scene)
 
 func setup(_dungeon: Dungeon, _game_scene: PackedScene):

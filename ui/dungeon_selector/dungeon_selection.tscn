@@ -7,6 +7,7 @@ custom_minimum_size = Vector2(400, 0)
 offset_right = 400.0
 offset_bottom = 80.0
 script = ExtResource("1_ryh0y")
+dungeon_selection_menu_path = "res://ui/dungeon_selector/dungeon_selector_menu.tscn"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1289432784]
 layout_mode = 2

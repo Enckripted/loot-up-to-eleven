@@ -8,10 +8,14 @@ extends Control
 
 var dungeon: Dungeon
 var battle: Battle
+var back_scene_path: String
 
 var heroes: Array[Hero] = []
 
-var completed := false
+var finished := false
+
+func go_back():
+	get_tree().change_scene_to_file(back_scene_path)
 
 func add_gear_selector(hero: Hero):
 	var nscene = gear_selector_scene.instantiate() as HeroGearSelector
@@ -38,19 +42,24 @@ func _on_heroes_won():
 
 func _on_enemies_won():
 	heroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
+	finished = true
 	dungeon.reset()
+	go_back()
 
 func _on_finished_battle_anim():
-	if not completed:
+	if not finished:
 		start_battle()
 
 func _on_dungeon_completed():
-	completed = true
+	finished = true
 	print("completed dungeon")
+	go_back()
 
 # this will be called last because it is in a lower node than the parent that is calling it
-func initialize(_dungeon: Dungeon):
+func initialize(_dungeon: Dungeon, _back_scene_path):
 	dungeon = _dungeon
+	back_scene_path = _back_scene_path
+
 	heroes = [Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))]
 	dungeon.completed.connect(_on_dungeon_completed)
 	start_battle()

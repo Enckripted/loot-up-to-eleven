@@ -7,9 +7,11 @@ extends Node
 var player_inventory = Inventory.new(50)
 
 var dungeon: Dungeon
+var back_scene_path: String
 
-func setup(_dungeon: Dungeon):
+func setup(_dungeon: Dungeon, _back_scene_path):
 	dungeon = _dungeon
+	back_scene_path = _back_scene_path
 	
 func _ready() -> void:
 	player_inventory.add_item(ItemTable.copy_item_with_id("helmet_bronze"))
@@ -21,4 +23,4 @@ func _ready() -> void:
 	player_inventory.add_item(ItemTable.copy_item_with_id("small_hp_pot"))
 
 	inventory_ui.setup(player_inventory)
-	battle_menu.initialize(dungeon)
+	battle_menu.initialize(dungeon, back_scene_path)

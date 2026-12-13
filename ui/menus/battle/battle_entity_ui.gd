@@ -4,8 +4,10 @@ extends Control
 @export var death_fade_anim_time: float
 
 @onready var tex_rect := $TextureRect as TextureRect
-@onready var progress_bar := $ProgressBar as ProgressBar
-@onready var progress_label := $ProgressBar/ProgressLabel as Label
+@onready var attack_bar := $AttackBar as ProgressBar
+@onready var attack_label := $AttackLabel as Label
+@onready var health_bar := $HealthBar as ProgressBar
+@onready var progress_label := $HealthBar/ProgressLabel as Label
 
 var ent: BattleEntity
 var flip: bool
@@ -42,5 +44,13 @@ func _ready() -> void:
 	tex_rect.flip_h = flip
 
 func _process(_delta: float) -> void:
-	progress_bar.value = ent.health as float / ent.max_health * 100
+	var has_attack = ent.selected_attack != null
+	attack_label.visible = has_attack
+	attack_bar.visible = has_attack
+	if has_attack:
+		attack_label.text = ent.selected_attack.name
+		attack_bar.value = ent.time_casting / ent.selected_attack.cast_time * 100
+
+	health_bar.value = ent.health as float / ent.max_health * 100
 	progress_label.text = "%s/%s" % [str(ent.health), str(ent.max_health)]
+

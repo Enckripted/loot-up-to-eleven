@@ -40,7 +40,7 @@ var _items_to_add_code: Array[Item] = [
 	.set_max_durability(25)
 	.set_gear_type(Item.GearType.MainHand)
 	.set_stat_boost(EntityStats.new([1,0,0]))
-	.set_custom_desc("Hit for 5+3STR + D6 damage every 1.5-0.05DEX seconds")
+	.set_custom_desc("Hit for 5+3STR + d6 damage every 1.5-0.05DEX seconds")
 	.add_gear_behavior(sword_behavior.bind(5, 3, 6)),
 
 	Item.create("shield_bronze", "Bronze Shield", Vector2(14, 17), Item.Type.Gear)

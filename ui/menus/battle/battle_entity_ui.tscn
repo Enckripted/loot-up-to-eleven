@@ -9,6 +9,12 @@ bg_color = Color(0.60784316, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ahog"]
 bg_color = Color(0, 0.60784316, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4mfu"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bn5ri"]
+bg_color = Color(0.23529412, 0.39215687, 1, 1)
+
 [node name="BattleEntityUi" type="Control" unique_id=1704196115]
 custom_minimum_size = Vector2(64, 90)
 layout_mode = 3
@@ -29,7 +35,7 @@ offset_bottom = 40.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_tmh74")
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=724683295]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=724683295]
 layout_mode = 0
 offset_top = 74.0
 offset_right = 65.0
@@ -41,7 +47,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_3ahog")
 value = 25.0
 show_percentage = false
 
-[node name="ProgressLabel" type="Label" parent="ProgressBar" unique_id=1822691595]
+[node name="ProgressLabel" type="Label" parent="HealthBar" unique_id=1822691595]
 layout_mode = 0
 offset_right = 64.0
 offset_bottom = 14.0
@@ -49,3 +55,23 @@ theme_override_font_sizes/font_size = 7
 text = "50"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AttackBar" type="ProgressBar" parent="." unique_id=801870209]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -10.0
+offset_right = 59.0
+offset_bottom = -5.0
+theme_override_styles/background = SubResource("StyleBoxFlat_w4mfu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bn5ri")
+value = 50.0
+show_percentage = false
+
+[node name="AttackLabel" type="Label" parent="." unique_id=1183796080]
+layout_mode = 0
+offset_top = -30.0
+offset_right = 64.0
+offset_bottom = -13.0
+theme_override_font_sizes/font_size = 12
+text = "Slash"
+horizontal_alignment = 1

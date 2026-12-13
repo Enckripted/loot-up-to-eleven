@@ -16,7 +16,7 @@ var dungeons: Array[Dungeon] = [
 		.add_enemy(EnemyTable.enemies["bat"], 2)
 		.add_enemy(EnemyTable.enemies["skeleton"], 1)
 		.add_enemy(EnemyTable.enemies["zombie"], 1)
-	, 2, 1, 5),
+	, 2, 1, 3),
 ]
 
 func _ready() -> void:

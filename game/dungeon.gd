@@ -40,8 +40,9 @@ func generate_encounter() -> Array[Enemy]:
 
 func advance_level():
 	current_level += 1
-	
-	if index < len(enemy_tables) and enemy_table_levels[index] == current_level:
+	if index < len(enemy_tables):
+		print(index, " ", enemy_table_levels[index])
+	while index < len(enemy_tables) and current_level >= enemy_table_levels[index]:
 		enemy_table = enemy_tables[index]
 		enemy_count = enemy_counts[index]
 		enemy_extra_roll = enemy_extra_rolls[index]
