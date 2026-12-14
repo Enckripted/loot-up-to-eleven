@@ -9,10 +9,10 @@ signal drop_finished
 @onready var drag_container := $DragContainer as Control
 @onready var texture_rect := $DragContainer/TextureRect as TextureRect
 @onready var durability_bar := $DragContainer/ProgressBar as ProgressBar
-@onready var slot_label := $Label as Label
+@onready var slot_icon_tex := $TextureRect as TextureRect
 
 var inventory_slot: InventorySlot
-var slot_text: String
+var slot_tex: Texture2D
 
 var atlas_tex := AtlasTexture.new()
 
@@ -81,14 +81,15 @@ func set_tex_region(r: Rect2):
 	texture_rect.texture = atlas_tex
 	atlas_tex.region = r
 
-func setup(_inventory_slot: InventorySlot, _slot_text: String = ""):
+func setup(_inventory_slot: InventorySlot, _slot_tex: Texture2D=null):
 	inventory_slot = _inventory_slot
-	slot_text = _slot_text
+	slot_tex = _slot_tex
 
 func _ready() -> void:
 	assert(inventory_slot != null)
 
-	slot_label.text = slot_text
+	if slot_tex != null:
+		slot_icon_tex.texture = slot_tex
 	atlas_tex.atlas = item_spritesheet
 	set_empty_texture()
 

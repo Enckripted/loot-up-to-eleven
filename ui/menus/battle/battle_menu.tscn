@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mjsyj060bxvl" path="res://ui/menus/battle/battle_menu.gd" id="1_hfpu7"]
 [ext_resource type="PackedScene" uid="uid://b8ndxvsy8ps5s" path="res://ui/menus/battle/battle_entities.tscn" id="2_wpbjv"]
+[ext_resource type="PackedScene" uid="uid://cljhc2qargb8s" path="res://ui/game_over.tscn" id="3_dnlps"]
 [ext_resource type="PackedScene" uid="uid://bjt0qj5qr37d7" path="res://ui/menus/battle/hero_gear_selector.tscn" id="3_od8og"]
 [ext_resource type="PackedScene" uid="uid://b8v683t0jktxq" path="res://ui/menus/battle/torches.tscn" id="3_qgiq1"]
 
@@ -19,6 +20,7 @@ script = ExtResource("1_hfpu7")
 gear_selector_scene = ExtResource("3_od8og")
 anim_distance = 250
 anim_move_speed = 100
+game_over_scene = ExtResource("3_dnlps")
 
 [node name="Torches" parent="." unique_id=865980549 instance=ExtResource("3_qgiq1")]
 layout_mode = 1

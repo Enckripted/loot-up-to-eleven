@@ -3,6 +3,7 @@ extends Menu
 @export var gear_selector_scene: PackedScene
 @export var anim_distance: int
 @export var anim_move_speed: int
+@export var game_over_scene: PackedScene
 
 @onready var battle_label := $CenterContainer/BattleLabel as Label
 @onready var battle_entites_ui := $BattleEntities as BattleEntities
@@ -21,11 +22,10 @@ func go_back():
 	get_tree().change_scene_to_file(back_scene_path)
 
 func get_hero() -> Hero:
-	var hero := Hero.new("TestHero", 50, 5, EntityStats.new([0,0,0]))\
+	var hero := Hero.new("Hero", 1, 5, EntityStats.new([0,0,0]))\
 		.set_texture("res://images/humanoid2.png", Vector2(4, 0))\
 		.set_sprite_scale(Vector2(1.5, 1.5))
 	return hero
-		
 
 func add_gear_selector(hero: Hero):
 	var nscene = gear_selector_scene.instantiate() as HeroGearSelector
@@ -33,8 +33,8 @@ func add_gear_selector(hero: Hero):
 	selector_container.add_child(nscene)
 
 func battle_transition_animation():
-	#wtf
-	await get_tree().create_timer(0.5).timeout
+	#havent a single idea why we need this but we apparently do
+	await get_tree().create_timer(0.2).timeout
 
 	var enemies := dungeon.generate_encounter()
 	battle.start_new_battle(heroes, enemies)
@@ -75,8 +75,14 @@ func _on_heroes_won():
 	dungeon.advance_level()
 
 func _on_enemies_won():
-	heroes = [get_hero()]
 	finished = true
+
+	var game_over = game_over_scene.instantiate()
+	game_over.get_node("VBoxContainer/Label2").text = "You made it to wave %d" % dungeon.current_level
+	get_tree().current_scene.add_child(game_over)
+
+	await get_tree().create_timer(5).timeout
+
 	dungeon.reset()
 	go_back()
 

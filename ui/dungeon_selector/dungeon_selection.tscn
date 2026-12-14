@@ -25,10 +25,11 @@ text = "Abandoned Catacombs"
 [node name="Flavor" type="RichTextLabel" parent="VBoxContainer" unique_id=2127694718]
 layout_mode = 2
 bbcode_enabled = true
-text = "[color=black][i]\"Searching for moderately experienced loot goblins to aid in clearing out raider camps near the Beltaford river. Must be able to stomach murder of own species.\"[/i][/color]"
+text = "[color=black][i]\"guh.\"[/i][/color]"
 fit_content = true
 
 [node name="Reward" type="Label" parent="VBoxContainer" unique_id=1535794561]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Reward: 100 gold"

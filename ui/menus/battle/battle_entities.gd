@@ -7,7 +7,7 @@ signal finished_battle_anim
 @export var damage_num_scene: PackedScene
 
 #TODO: this should be a random offset
-@export var damage_num_offset := Vector2(-25, -70)
+@export var max_damage_num_offset := 50
 
 @onready var game_scene = get_tree().current_scene as GameScene
 @onready var heroes_container = $Heroes
@@ -58,14 +58,16 @@ func _on_starting_battle():
 #so much duplicated code but wtever :(
 func _on_entity_damage(amount: int, ui_obj: BattleEntityUi):
 	var ndnum = damage_num_scene.instantiate() as DamageNumber
-	ndnum.global_position = ui_obj.global_position + damage_num_offset
+	ndnum.global_position = ui_obj.global_position + Vector2(randf()*max_damage_num_offset,randf()*max_damage_num_offset)
 	ndnum.setup(amount, false)
+	ndnum.visible = get_parent().visible
 	get_tree().current_scene.add_child(ndnum)
 
 func _on_entity_heal(amount: int, ui_obj: BattleEntityUi):
 	var ndnum = damage_num_scene.instantiate() as DamageNumber
-	ndnum.global_position = ui_obj.global_position + damage_num_offset
+	ndnum.global_position = ui_obj.global_position + Vector2(randf()*max_damage_num_offset,randf()*max_damage_num_offset)
 	ndnum.setup(amount, true)
+	ndnum.visible = get_parent().visible
 	get_tree().current_scene.add_child(ndnum)
 
 #these are seperate because we will likely need to animate differently based on scenario
