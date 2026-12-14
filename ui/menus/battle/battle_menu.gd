@@ -22,7 +22,7 @@ func go_back():
 	get_tree().change_scene_to_file(back_scene_path)
 
 func get_hero() -> Hero:
-	var hero := Hero.new("Hero", 1, 5, EntityStats.new([0,0,0]))\
+	var hero := Hero.new("Hero", 50, 5, EntityStats.new([0,0,0]))\
 		.set_texture("res://images/humanoid2.png", Vector2(4, 0))\
 		.set_sprite_scale(Vector2(1.5, 1.5))
 	return hero
